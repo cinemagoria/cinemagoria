@@ -13,7 +13,7 @@
           <path d="M12 16v-4M12 8h.01" />
         </svg>
         <span>
-          News coverage continues through November 30 and resumes on January 21 with the 43rd Sundance Film Festival, the first held in Boulder. Between those dates, the news archive, festival pages, awards, lists and notifications remain available as usual.
+          News coverage continues through November 29 and resumes on January 21 with the 43rd Sundance Film Festival, the first held in Boulder. Between those dates, the news archive, festival pages, awards, lists and notifications remain available as usual.
           <NuxtLink to="/usage-policies#news-schedule" class="news-schedule-notice__link">More information</NuxtLink>
         </span>
       </p>
@@ -420,8 +420,8 @@ useHead({
   ],
 })
 
-// Midnight in Argentina on both ends: no publishing from Dec 1, coverage back on Jan 21.
-const NEWS_BREAK_START = new Date('2026-12-01T03:00:00Z');
+// Midnight in Argentina on both ends: no publishing from Nov 30, coverage back on Jan 21.
+const NEWS_BREAK_START = new Date('2026-11-30T03:00:00Z');
 const NEWS_BREAK_END = new Date('2027-01-21T03:00:00Z');
 const newsScheduleNow = new Date();
 const showNewsScheduleNotice = newsScheduleNow < NEWS_BREAK_END;
