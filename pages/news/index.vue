@@ -13,7 +13,7 @@
           <path d="M12 16v-4M12 8h.01" />
         </svg>
         <span>
-          La cobertura de Noticias continúa hasta el 30 de noviembre y se retoma el 21 de enero, con la 43.ª edición del Festival de Sundance, la primera en Boulder. Entre ambas fechas, el archivo de notas, las páginas de festivales, los premios, las listas y las notificaciones siguen disponibles con normalidad.
+          La cobertura de Noticias continúa hasta el 29 de noviembre y se retoma el 21 de enero, con la 43.ª edición del Festival de Sundance, la primera en Boulder. Entre ambas fechas, el archivo de notas, las páginas de festivales, los premios, las listas y las notificaciones siguen disponibles con normalidad.
           <NuxtLink to="/usage-policies#news-schedule" class="news-schedule-notice__link">Más información</NuxtLink>
         </span>
       </p>
@@ -420,8 +420,8 @@ useHead({
   ],
 })
 
-// Midnight in Argentina on both ends: no publishing from Dec 1, coverage back on Jan 21.
-const NEWS_BREAK_START = new Date('2026-12-01T03:00:00Z');
+// Midnight in Argentina on both ends: no publishing from Nov 30, coverage back on Jan 21.
+const NEWS_BREAK_START = new Date('2026-11-30T03:00:00Z');
 const NEWS_BREAK_END = new Date('2027-01-21T03:00:00Z');
 const newsScheduleNow = new Date();
 const showNewsScheduleNotice = newsScheduleNow < NEWS_BREAK_END;
