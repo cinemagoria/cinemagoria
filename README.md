@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="docs/readme/cinemagoria-header.jpg" alt="Platform header" width="100%">
-
 ### A community-oriented film & TV discovery platform.
 
 [![Latest release](https://img.shields.io/github/v/release/cinemagoria/cinemagoria?style=flat-square&label=release&color=8BE9FD&labelColor=03242C)](https://github.com/cinemagoria/cinemagoria/releases/latest)
