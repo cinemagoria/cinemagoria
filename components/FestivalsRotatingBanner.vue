@@ -77,19 +77,6 @@ const BANNER_START = new Date('2026-07-30T00:00:00Z');
 
 const FESTIVALS = [
   {
-    key: 'bars',
-    to: '/festival/bars-2026',
-    label: 'Buenos Aires Rojo Sangre 2026',
-    logo: '/festivals/bars/bars_logo_live_banner_2026.png',
-    pattern: '/festivals/bars/bars_pattern_live_banner_2026.png',
-    invertLogo: true,
-    edition: '27',
-    editionSuffix: 'TH',
-    dates: 'NOV 19 – 29 · 2026',
-    tagline: 'Horror competitions, Panorama Bizarro & cult classics —',
-    end: new Date('2026-11-30T03:00:00Z'),
-  },
-  {
     key: 'jaff',
     to: '/festival/jaff-2026',
     label: 'Jogja-NETPAC Asian Film Festival 2026',
