@@ -96,14 +96,6 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 1451238,
-    "media_type": "movie",
-    "trailer_key": "BQcpfoPcpY0",
-    "backdrop_path": "/rb54rwhOuiSq8yp3h45mjbZaE6H.jpg",
-    "poster_path": "/64Ny6F2RpcGociNnRqx27sESU8N.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 1486020,
     "media_type": "movie",
     "trailer_key": "oSzEGtmTYjA",
