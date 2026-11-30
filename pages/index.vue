@@ -24,7 +24,7 @@
       :initial-item="featured[0]"
       :is-homepage="true" />
 
-    <NewsCarousel />
+    <NewsCarousel v-if="showNewsCarousel" />
 
     <HalloweenMarathonCarousel />
 
@@ -95,6 +95,12 @@ const CANNES_WINNERS_START = new Date('2026-05-23T16:00:00Z');
 const CANNES_WINNERS_EXPIRY = new Date('2026-05-28T21:59:00Z');
 const showCannesLiveBanner = computed(() => _now < CANNES_LIVE_EXPIRY && _now < CANNES_WINNERS_START);
 const showCannesWinnersBanner = computed(() => _now >= CANNES_WINNERS_START && _now < CANNES_WINNERS_EXPIRY);
+
+// ─── News break 2026 ─────────────────────────────────────────────────────────
+// Same window as /news: no publishing from Nov 30 00:00 ARG to Jan 21 00:00 ARG
+const NEWS_BREAK_START = new Date('2026-11-30T03:00:00Z');
+const NEWS_BREAK_END = new Date('2027-01-21T03:00:00Z');
+const showNewsCarousel = computed(() => _now < NEWS_BREAK_START || _now >= NEWS_BREAK_END);
 
 // ─── Tribeca 2026 visibility window (retired) ────────────────────────────────
 // Festival closed June 14 — banner pulled from display. Constant + computed
