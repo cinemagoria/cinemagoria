@@ -77,19 +77,6 @@ const BANNER_START = new Date('2026-07-30T00:00:00Z');
 
 const FESTIVALS = [
   {
-    key: 'bars',
-    to: '/festival/bars-2026',
-    label: 'Buenos Aires Rojo Sangre 2026',
-    logo: '/festivals/bars/bars_logo_live_banner_2026.png',
-    pattern: '/festivals/bars/bars_pattern_live_banner_2026.png',
-    invertLogo: true,
-    edition: '27ª',
-    editionSuffix: '',
-    dates: '19 – 29 NOVIEMBRE · 2026',
-    tagline: 'Competencias de terror, Panorama Bizarro y clásicos de culto —',
-    end: new Date('2026-11-30T03:00:00Z'),
-  },
-  {
     key: 'jaff',
     to: '/festival/jaff-2026',
     label: 'Festival de Cine Asiático Jogja-NETPAC 2026',
