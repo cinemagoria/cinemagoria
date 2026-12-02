@@ -172,7 +172,7 @@
     "media_type": "movie",
     "trailer_key": "fJH-wfSXnWg",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1789952205/cinemagoria/backdrops/noir_1457866.webp",
-    "poster_path": "/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+    "poster_path": "/5jO6rhfethzH7xdWl6KCOxCNCzQ.jpg",
     "force_enrichment": true
   },
   {
@@ -426,7 +426,7 @@
   {
     "tmdb_id": 288672,
     "media_type": "tv",
-    "trailer_key": "KuRYRhP6kag",
+    "trailer_key": "_A8hp6afV-0",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1774466217/cinemagoria/backdrops/noir_288672_v2.webp",
     "poster_path": "/aqJpnEB4Vo6ergqMD7Sc2G7T1pe.jpg",
     "force_enrichment": false
@@ -2676,7 +2676,7 @@
     "media_type": "movie",
     "trailer_key": null,
     "backdrop_path": null,
-    "poster_path": null,
+    "poster_path": "/nxHrZekYW6auNDot3HektJtWPT9.jpg",
     "force_enrichment": false
   },
   {
@@ -3524,7 +3524,7 @@
     "media_type": "movie",
     "trailer_key": "6Z-78xNh2KI",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1789513875/cinemagoria/backdrops/noir_1473784.webp",
-    "poster_path": "/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+    "poster_path": "/fF2R0jc9h73cgd59KRWzWQnBN8J.jpg",
     "force_enrichment": true
   },
   {
@@ -3572,7 +3572,7 @@
     "media_type": "tv",
     "trailer_key": "zhB6_1UbR7s",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1785132897/cinemagoria/backdrops/noir_196322.webp",
-    "poster_path": "/2DPmTlv8F0V1TQBPmlsGOVOhtWk.jpg",
+    "poster_path": "/c6MRUtPk0nEPQ9FBD9RdRKt2rIm.jpg",
     "force_enrichment": true
   },
   {
@@ -4540,7 +4540,7 @@
     "media_type": "movie",
     "trailer_key": "ufeJbTNq-BI",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1792653637/cinemagoria/backdrops/noir_1492198.webp",
-    "poster_path": "/tD4JOGcI5SSBKSFo4coObYwRlxE.jpg",
+    "poster_path": "/2bz0HPE8OFOqnyvl8sCdVDIg1KX.jpg",
     "force_enrichment": true
   },
   {
@@ -6292,7 +6292,7 @@
     "media_type": "tv",
     "trailer_key": "UmXswXF5fI4",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1794888900/cinemagoria/backdrops/noir_330613.webp",
-    "poster_path": "/IECgq0Hd4ezuyGhbQgQawURGKT.jpg",
+    "poster_path": "/1Pcic8hS1L1KyxXQJV2632gv3tM.jpg",
     "force_enrichment": false
   },
   {
