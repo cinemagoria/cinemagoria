@@ -37,7 +37,7 @@
     "@nuxt/devtools": "^3.4.4",
     "baseline-browser-mapping": "^2.11.33",
     "browserslist": "^4.29.3",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.4.18",
     "form-data": "^4.0.6",
     "follow-redirects": "^1.16.1",
     "immutable": "^5.1.8",
@@ -64,7 +64,7 @@
     "@vueuse/core": "^14.4.0",
     "@vueuse/nuxt": "^14.4.0",
     "axios": "1.20.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.4.18",
     "markdown-it": "^14.3.3",
     "mitt": "^3.0.1",
     "nodemailer": "^10.1.4",
@@ -81,6 +81,6 @@
   },
   "devDependencies": {
     "@types/nodemailer": "^7.0.12",
-    "terser": "^5.51.2"
+    "terser": "^5.51.3"
   }
 }
