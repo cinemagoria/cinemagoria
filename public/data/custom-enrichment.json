@@ -2350,5 +2350,13 @@
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1794561710/cinemagoria/backdrops/hero_1299379.webp",
     "trailer_key": "cP43hDLwn5E",
     "force_enrichment": true
+  },
+  {
+    "tmdb_id": 247767,
+    "media_type": "tv",
+    "poster_path": "https://image.tmdb.org/t/p/original/2yoMF9Q5rGqW1FvoQeWZBGh2Z0q.jpg",
+    "backdrop_path": null,
+    "trailer_key": null,
+    "force_enrichment": true
   }
 ]

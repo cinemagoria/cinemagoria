@@ -34,9 +34,9 @@
   {
     "tmdb_id": 1290000,
     "media_type": "movie",
-    "trailer_key": "YBsTBGq6-hA",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1791341917/cinemagoria/backdrops/hero_1290000.webp",
-    "poster_path": "/eoyLMVeP1cuQRTU74W5NAFJBvsu.jpg",
+    "trailer_key": "qs5LtnAwOf0",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796253756/cinemagoria/backdrops/hero_1290000.webp",
+    "poster_path": null,
     "force_enrichment": true
   },
   {
@@ -136,22 +136,6 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 1818226,
-    "media_type": "movie",
-    "trailer_key": "TuDNjMV_LfE",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1795468528/cinemagoria/backdrops/hero_somalia-backdrop.webp",
-    "poster_path": "/kSioc8AkHRtyQyZhjyk37CQWdmN.jpg",
-    "force_enrichment": true
-  },
-  {
-    "tmdb_id": 1796439,
-    "media_type": "movie",
-    "trailer_key": "RZyNWKIrP6w",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1795634487/cinemagoria/backdrops/hero_1796439.webp",
-    "poster_path": "/edGp26LtgA1WV9pePYwmtrC2zcu.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 1473439,
     "media_type": "movie",
     "trailer_key": "WMjGxEqK9lQ",
@@ -173,6 +157,14 @@
     "trailer_key": "Lyq1wCpipZM",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1795805323/cinemagoria/backdrops/hero_1648662.webp",
     "poster_path": "/azfNTP4oCUpcFKpQHnU4ptOFcuQ.jpg",
+    "force_enrichment": true
+  },
+  {
+    "tmdb_id": 701244,
+    "media_type": "movie",
+    "trailer_key": "XR0zx5NUu-I",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796179501/cinemagoria/backdrops/hero_701244.webp",
+    "poster_path": "/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg",
     "force_enrichment": true
   }
 ]
