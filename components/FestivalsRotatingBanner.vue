@@ -75,21 +75,7 @@
 <script>
 const BANNER_START = new Date('2026-07-30T00:00:00Z');
 
-const FESTIVALS = [
-  {
-    key: 'jaff',
-    to: '/festival/jaff-2026',
-    label: 'Festival de Cine Asiático Jogja-NETPAC 2026',
-    logo: '/festivals/jaff/jaff_logo_live_banner_2026.png',
-    pattern: '/festivals/jaff/jaff_pattern_live_banner_2026.png',
-    invertLogo: true,
-    edition: '21ª',
-    editionSuffix: '',
-    dates: '28 NOV – 5 DIC · 2026',
-    tagline: 'Competencia principal, Light of Asia y Nocturnal —',
-    end: new Date('2026-12-05T17:00:00Z'),
-  },
-];
+const FESTIVALS = [];
 
 export default {
   name: 'FestivalsRotatingBanner',
