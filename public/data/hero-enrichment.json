@@ -120,14 +120,6 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 1473439,
-    "media_type": "movie",
-    "trailer_key": "WMjGxEqK9lQ",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1795636868/cinemagoria/backdrops/hero_1473439.webp",
-    "poster_path": "/kE4xwNN2aKLe8thnTH4EJbzc1JO.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 1381273,
     "media_type": "movie",
     "trailer_key": "dUxQ3ltEEwU",
@@ -165,6 +157,14 @@
     "trailer_key": "AcJYmXCyM1Y",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796387468/cinemagoria/backdrops/hero_1661922.webp",
     "poster_path": "/jDZmDERwmdl01imLDA2ECxyKxZc.jpg",
+    "force_enrichment": true
+  },
+  {
+    "tmdb_id": 1397972,
+    "media_type": "movie",
+    "trailer_key": "sjLK-uc_axg",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796435933/cinemagoria/backdrops/hero_1397972.webp",
+    "poster_path": "/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg",
     "force_enrichment": true
   }
 ]
