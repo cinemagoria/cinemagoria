@@ -336,6 +336,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import Listing from '~/components/Listing.vue';
 import RotterdamCard from '~/components/RotterdamCard.vue';
 
+useHead({
+  title: 'Festival Internacional de Cine de Róterdam 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Festival Internacional de Cine de Róterdam 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Festival Internacional de Cine de Róterdam 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Festival Internacional de Cine de Róterdam 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 const API_FILM_LIMIT = 1000;
 
 const isSafeUrl = (url) => {

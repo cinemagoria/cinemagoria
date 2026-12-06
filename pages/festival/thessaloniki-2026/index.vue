@@ -362,6 +362,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import ThessalonikiCard from '~/components/ThessalonikiCard.vue';
 import ThessalonikiLineupModal from '~/components/festival/ThessalonikiLineupModal.vue';
 
+useHead({
+  title: 'Festival Internacional de Cine de Tesalónica 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Festival Internacional de Cine de Tesalónica 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Festival Internacional de Cine de Tesalónica 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Festival Internacional de Cine de Tesalónica 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 // Se apaga cuando el festival publique su programa completo.
 const PROVISIONAL_LINEUP = false;
 const provisionalOpen = ref(false);

@@ -335,6 +335,15 @@ import WinnersCarousel from '~/components/festival/WinnersCarousel.vue';
 import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import BerlinaleCard from '~/components/BerlinaleCard.vue';
 
+useHead({
+  title: 'Berlinale 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Berlinale 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Berlinale 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Berlinale 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 const activeTab = ref('films');
 const scheduleSearch = ref('');
 const isScheduleSearchActive = ref(false);

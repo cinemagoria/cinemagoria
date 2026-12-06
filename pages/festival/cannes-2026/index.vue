@@ -373,6 +373,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import CannesCard from '~/components/CannesCard.vue';
 import WinnersCarousel from '~/components/festival/WinnersCarousel.vue';
 
+useHead({
+  title: 'Festival de Cannes 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Festival de Cannes 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Festival de Cannes 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Festival de Cannes 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 const CATEGORY_ORDER = [
     'COMPETITION',
     'OUT OF COMPETITION',
