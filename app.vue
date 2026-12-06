@@ -42,6 +42,7 @@ useHead({
             sameAs: [
               'https://github.com/cinemagoria',
               'https://es.cinemagoria.com',
+              'https://www.wikidata.org/wiki/Q138876072',
             ],
             subjectOf: {
               '@type': 'WebPage',
