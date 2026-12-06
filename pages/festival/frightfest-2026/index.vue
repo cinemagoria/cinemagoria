@@ -322,6 +322,15 @@ import Loader from '~/components/Loader.vue';
 import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import FrightfestCard from '~/components/FrightfestCard.vue';
 
+useHead({
+  title: 'FrightFest 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'FrightFest 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'FrightFest 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'FrightFest 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 const activeTab = ref('films');
 const scheduleSearch = ref('');
 const isScheduleSearchActive = ref(false);

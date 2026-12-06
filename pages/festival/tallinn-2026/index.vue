@@ -401,6 +401,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import TallinnCard from '~/components/TallinnCard.vue';
 import TallinnLineupModal from '~/components/festival/TallinnLineupModal.vue';
 
+useHead({
+  title: 'Festival de Cine Black Nights de Tallin 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Festival de Cine Black Nights de Tallin 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Festival de Cine Black Nights de Tallin 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Festival de Cine Black Nights de Tallin 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 // Se apaga cuando salga el programa completo (31 de octubre).
 const PROVISIONAL_LINEUP = false;
 const provisionalOpen = ref(false);

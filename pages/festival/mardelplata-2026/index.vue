@@ -369,6 +369,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import MardelplataCard from '~/components/MardelplataCard.vue';
 import MardelplataLineupModal from '~/components/festival/MardelplataLineupModal.vue';
 
+useHead({
+  title: 'Festival de Cine de Mar del Plata 2026: Selección, Programación y Ganadores',
+  meta: [
+    { key: 'description', name: 'description', content: 'Festival de Cine de Mar del Plata 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+    { key: 'og:title', property: 'og:title', content: 'Festival de Cine de Mar del Plata 2026: Selección, Programación y Ganadores' },
+    { key: 'og:description', property: 'og:description', content: 'Festival de Cine de Mar del Plata 2026 en Cinemagoria: la selección oficial completa por sección, la programación de proyecciones y los ganadores, con valoraciones y dónde ver.' },
+  ],
+});
+
 // Se apaga cuando salga el programa completo, después de las competencias del 19 de octubre.
 const PROVISIONAL_LINEUP = false;
 const provisionalOpen = ref(false);
