@@ -369,6 +369,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import MardelplataCard from '~/components/MardelplataCard.vue';
 import MardelplataLineupModal from '~/components/festival/MardelplataLineupModal.vue';
 
+useHead({
+  title: 'Mar del Plata Film Festival 2026: Lineup, Schedule & Winners',
+  meta: [
+    { key: 'description', name: 'description', content: 'Mar del Plata Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+    { key: 'og:title', property: 'og:title', content: 'Mar del Plata Film Festival 2026: Lineup, Schedule & Winners' },
+    { key: 'og:description', property: 'og:description', content: 'Mar del Plata Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+  ],
+});
+
 // Se apaga cuando salga el programa completo, después de las competencias del 19 de octubre.
 const PROVISIONAL_LINEUP = false;
 const provisionalOpen = ref(false);

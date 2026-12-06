@@ -347,6 +347,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import VeniceCard from '~/components/VeniceCard.vue';
 import WinnersCarousel from '~/components/festival/WinnersCarousel.vue';
 
+useHead({
+  title: 'Venice Film Festival 2026: Lineup, Schedule & Winners',
+  meta: [
+    { key: 'description', name: 'description', content: 'Venice Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+    { key: 'og:title', property: 'og:title', content: 'Venice Film Festival 2026: Lineup, Schedule & Winners' },
+    { key: 'og:description', property: 'og:description', content: 'Venice Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+  ],
+});
+
 const CATEGORY_ORDER = [
     'VENEZIA 83 CONCORSO',
     'FUORI CONCORSO - FICTION',

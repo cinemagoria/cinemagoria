@@ -3,6 +3,11 @@ const route = useRoute()
 const pagePath = computed(() => route.path.replace(/\/+$/, ''))
 
 useHead({
+  titleTemplate: (title) => !title ? 'Cinemagoria — Film & TV Discovery Platform' : /cinemagoria/i.test(title) ? title : `${title} · Cinemagoria`,
+  meta: computed(() => [
+    { key: 'og:url', property: 'og:url', content: `https://cinemagoria.com${pagePath.value}` },
+    { key: 'og:site_name', property: 'og:site_name', content: 'Cinemagoria' },
+  ]),
   link: computed(() => [
     { rel: 'canonical', href: `https://cinemagoria.com${pagePath.value}` },
     { rel: 'alternate', hreflang: 'en', href: `https://cinemagoria.com${pagePath.value}` },
