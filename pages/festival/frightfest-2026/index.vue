@@ -322,6 +322,15 @@ import Loader from '~/components/Loader.vue';
 import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import FrightfestCard from '~/components/FrightfestCard.vue';
 
+useHead({
+  title: 'FrightFest 2026: Lineup, Schedule & Winners',
+  meta: [
+    { key: 'description', name: 'description', content: 'FrightFest 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+    { key: 'og:title', property: 'og:title', content: 'FrightFest 2026: Lineup, Schedule & Winners' },
+    { key: 'og:description', property: 'og:description', content: 'FrightFest 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+  ],
+});
+
 const activeTab = ref('films');
 const scheduleSearch = ref('');
 const isScheduleSearchActive = ref(false);

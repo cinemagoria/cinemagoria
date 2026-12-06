@@ -401,6 +401,15 @@ import FestivalDataDisclaimer from '~/components/FestivalDataDisclaimer.vue';
 import TallinnCard from '~/components/TallinnCard.vue';
 import TallinnLineupModal from '~/components/festival/TallinnLineupModal.vue';
 
+useHead({
+  title: 'Tallinn Black Nights Film Festival 2026: Lineup, Schedule & Winners',
+  meta: [
+    { key: 'description', name: 'description', content: 'Tallinn Black Nights Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+    { key: 'og:title', property: 'og:title', content: 'Tallinn Black Nights Film Festival 2026: Lineup, Schedule & Winners' },
+    { key: 'og:description', property: 'og:description', content: 'Tallinn Black Nights Film Festival 2026 on Cinemagoria: the full official selection by section, screening schedule, and award winners, with ratings and where to watch.' },
+  ],
+});
+
 // Se apaga cuando salga el programa completo (31 de octubre).
 const PROVISIONAL_LINEUP = false;
 const provisionalOpen = ref(false);
