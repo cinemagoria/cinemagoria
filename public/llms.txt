@@ -1,0 +1,22 @@
+# Cinemagoria
+
+> Cinemagoria (cinemagoria.com) is a film and TV discovery platform. It lets people browse movies and series, follow film festival selections and awards, check streaming availability, track releases and keep watchlists. It is not the 2025 album "Cinemagoria" by Mater Suspiria Vision.
+
+Cinemagoria was founded in 2023 by software engineer Iván Luna. The site is available in English at https://cinemagoria.com and in Spanish at https://es.cinemagoria.com. Title data is aggregated from TMDB, IMDb, MDBList, Trakt and JustWatch.
+
+## Main sections
+
+- [Home](https://cinemagoria.com/): trending, now playing, upcoming and top rated movies and series
+- [Film festivals](https://cinemagoria.com/festival): selections, schedules and winners from Sundance, Berlinale, Cannes, Venice, TIFF, Sitges and more
+- [Awards](https://cinemagoria.com/awards): award ceremony archives
+- [Release calendar](https://cinemagoria.com/calendar): film and episode releases by territory and release type
+- [Streaming services](https://cinemagoria.com/streaming-services): what is available on each platform
+- [News](https://cinemagoria.com/news): film and TV news from Cinemagoria and trusted outlets
+- [FAQ](https://cinemagoria.com/faq): how the platform works
+
+## About
+
+- [Founder: Iván Luna](https://ivanluna.dev/projects/post-cinemagoria)
+- [Source code](https://github.com/cinemagoria/cinemagoria)
+- [RSS feed](https://cinemagoria.com/feed)
+- [Contact](mailto:hello@cinemagoria.com)
