@@ -20,6 +20,7 @@ export default defineNuxtConfig({
     '/sitemap-news.xml': { headers: { 'cache-control': 'public, max-age=3600, s-maxage=3600' } },
 
     // RSS feed (canonical at /feed; /api/article/rss 301-redirects here)
+    '/llms.txt': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
     '/feed': { headers: { 'cache-control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600' } },
     '/sitemap-movies-*.xml': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
     '/sitemap-tv-*.xml': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },

@@ -22,7 +22,17 @@ useHead({
             alternateName: 'Cinemagoria Film & TV Discovery',
             url: 'https://cinemagoria.com',
             description: 'Film and TV discovery platform — browse movies, series, festival coverage, awards, and streaming availability in one place.',
+            disambiguatingDescription: 'Cinemagoria (cinemagoria.com) is a film and TV discovery website founded by Iván Luna. Not to be confused with the 2025 music album "Cinemagoria" by Mater Suspiria Vision.',
             foundingDate: '2023',
+            founder: {
+              '@type': 'Person',
+              name: 'Iván Luna',
+              url: 'https://ivanluna.dev',
+              sameAs: [
+                'https://github.com/imprvhub',
+                'https://www.linkedin.com/in/ivanluna-dev',
+              ],
+            },
             logo: {
               '@type': 'ImageObject',
               url: 'https://cinemagoria.com/icons/icon-192x192.png?v=2',
@@ -33,6 +43,10 @@ useHead({
               'https://github.com/cinemagoria',
               'https://es.cinemagoria.com',
             ],
+            subjectOf: {
+              '@type': 'WebPage',
+              url: 'https://ivanluna.dev/projects/post-cinemagoria',
+            },
           },
           {
             '@type': 'WebSite',
