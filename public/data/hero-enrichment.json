@@ -1,17 +1,9 @@
 [
   {
-    "tmdb_id": 1170608,
-    "media_type": "movie",
-    "trailer_key": "3_9vCamtuPY",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1793151459/cinemagoria/news_covers/article_dune-part-iii-warner-bros-releases-the-final-trailer-ahead-o.webp",
-    "poster_path": "/b4wekkUaxExzOeGe7hKXzhnyXHt.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 215528,
     "media_type": "tv",
-    "trailer_key": "g79GPZSQHBk",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1791342565/cinemagoria/backdrops/hero_215528.webp",
+    "trailer_key": "jH0_d4i72WQ",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796867701/cinemagoria/backdrops/hero_215528.webp",
     "poster_path": "/iqgZcf5g0KfyAXqyANNun9k2Asg.jpg",
     "force_enrichment": true
   },
@@ -53,14 +45,6 @@
     "trailer_key": "Hr2Di7S6UC4",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1790299074/cinemagoria/backdrops/hero_1431448.webp",
     "poster_path": "/t5OCmpVAMXZAejc49RhMX3V4TMx.jpg",
-    "force_enrichment": true
-  },
-  {
-    "tmdb_id": 1421903,
-    "media_type": "movie",
-    "trailer_key": "CL1EFACsWag",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1791344741/cinemagoria/backdrops/hero_1421903.webp",
-    "poster_path": "/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg",
     "force_enrichment": true
   },
   {
@@ -165,6 +149,14 @@
     "trailer_key": "sjLK-uc_axg",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796435933/cinemagoria/backdrops/hero_1397972.webp",
     "poster_path": "/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg",
+    "force_enrichment": true
+  },
+  {
+    "tmdb_id": 1553591,
+    "media_type": "movie",
+    "trailer_key": "ApqOeFFVkg8",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796867504/cinemagoria/backdrops/hero_1553591.webp",
+    "poster_path": "/gr9fei545ySnBPk2xMbdLegB3xN.jpg",
     "force_enrichment": true
   }
 ]
