@@ -152,14 +152,6 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 1553591,
-    "media_type": "movie",
-    "trailer_key": "ApqOeFFVkg8",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796867504/cinemagoria/backdrops/hero_1553591.webp",
-    "poster_path": "/gr9fei545ySnBPk2xMbdLegB3xN.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 1378736,
     "media_type": "movie",
     "trailer_key": "vXix7fufCu0",
