@@ -1434,6 +1434,7 @@ export default {
     }
 
     const requestedId = this.id;
+    const requestedKey = `${this.type}:${requestedId}`;
 
     try {
         // Zero-request paths first: membership embedded in the hero item by
@@ -1449,16 +1450,16 @@ export default {
         } else if (this.festivalStatus != null && item === this.initialItem) {
             festivals = this.festivalStatus;
         } else {
-            festivals = FESTIVAL_STATUS_CACHE.get(requestedId);
+            festivals = FESTIVAL_STATUS_CACHE.get(requestedKey);
             if (!festivals) {
                 // Clear stale badges from the previous item while we ask.
                 Object.assign(this, mapFestivalsToFields(null, null, null));
                 this.isFestivalLoading = true;
-                const data = await $fetch(`/api/festival/status?tmdb_id=${requestedId}`, { timeout: 9000 });
+                const data = await $fetch(`/api/festival/status?tmdb_id=${requestedId}&media_type=${this.type}`, { timeout: 9000 });
                 festivals = data?.festivals || {};
             }
         }
-        FESTIVAL_STATUS_CACHE.set(requestedId, festivals);
+        FESTIVAL_STATUS_CACHE.set(requestedKey, festivals);
 
         // The hero may have advanced while the request was in flight —
         // don't paint another item's badges onto the current one.
