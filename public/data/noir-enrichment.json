@@ -347,9 +347,9 @@
     "tmdb_id": 1500774,
     "media_type": "movie",
     "trailer_key": "8Vvjkorv8SY",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1774466201/cinemagoria/backdrops/noir_1500774_v2.webp",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797248502/cinemagoria/backdrops/noir_1500774.webp",
     "poster_path": "/byW94YVuob0xT96XIXRT1zfddZZ.jpg",
-    "force_enrichment": false
+    "force_enrichment": true
   },
   {
     "tmdb_id": 1462735,
@@ -411,9 +411,9 @@
     "tmdb_id": 1514328,
     "media_type": "movie",
     "trailer_key": "Mkpes656-Hs",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1774466213/cinemagoria/backdrops/noir_1514328_v2.webp",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797247703/cinemagoria/backdrops/noir_1514328.webp",
     "poster_path": "/36vsIO0FkNNm9CfzDQargqWjktC.jpg",
-    "force_enrichment": false
+    "force_enrichment": true
   },
   {
     "tmdb_id": 1596306,
@@ -1482,8 +1482,8 @@
   {
     "tmdb_id": 1409632,
     "media_type": "movie",
-    "trailer_key": "yQnAzCBNO6s",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1785217616/cinemagoria/backdrops/noir_1409632.webp",
+    "trailer_key": "z2lYEi9P4LM",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797248296/cinemagoria/backdrops/noir_1409632.webp",
     "poster_path": "/hw4qD3g1p5XPhFub7p9FVsdzGxB.jpg",
     "force_enrichment": true
   },
@@ -2210,10 +2210,10 @@
   {
     "tmdb_id": 890216,
     "media_type": "movie",
-    "trailer_key": "tgOveb3Pq0w",
-    "backdrop_path": "/g8RivCxBNzYeouwqUe15gmKWt3T.jpg",
+    "trailer_key": "sSMlAh5UR98",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797248081/cinemagoria/backdrops/noir_890216.webp",
     "poster_path": "/lxHviNCgIVv8juHBrwHJpR5wJ5b.jpg",
-    "force_enrichment": false
+    "force_enrichment": true
   },
   {
     "tmdb_id": 1694761,
@@ -6694,5 +6694,21 @@
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796948964/cinemagoria/backdrops/noir_1378740.webp",
     "poster_path": null,
     "force_enrichment": false
+  },
+  {
+    "tmdb_id": 1739805,
+    "media_type": "movie",
+    "trailer_key": "uVgu9z4Xw3A",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797247048/cinemagoria/backdrops/noir_1739805.webp",
+    "poster_path": "/2kZBmzarj4ddit8O5PLuSFANS6O.jpg",
+    "force_enrichment": true
+  },
+  {
+    "tmdb_id": 262788,
+    "media_type": "tv",
+    "trailer_key": "L9CGGeGy6L8",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797247414/cinemagoria/backdrops/noir_262788.webp",
+    "poster_path": "/9SD9JaE2acmPCB30q29In2vvWtm.jpg",
+    "force_enrichment": true
   }
 ]
