@@ -239,7 +239,7 @@
             <div v-if="activeFestivals.length > 0" :class="$style.festivalBadgeContainer">
                 <template v-for="festival in activeFestivals" :key="festival.name">
                     <nuxt-link v-if="festival.isSimple" :to="festival.link" :class="$style.festivalBadgeLink">
-                        <component :is="festival.component" />
+                        <component :is="festival.component" v-bind="festival.props || {}" />
                     </nuxt-link>
                 </template>
             </div>
@@ -849,7 +849,7 @@ export default {
     },
     activeFestivals() {
       const festivalConfig = [
-        { name: 'sundance', film: this.sundanceFilm, component: 'SundanceBadge', link: '/festival/sundance-2026', isSimple: true },
+        { name: 'sundance', film: this.sundanceFilm, component: 'SundanceBadge', link: `/festival/sundance-${this.sundanceFilm?.year || 2026}`, props: { year: this.sundanceFilm?.year || 2026 }, isSimple: true },
         { name: 'slamdance', film: this.slamdanceFilm, component: 'SlamdanceBadge', link: '/festival/slamdance-2026', isSimple: true },
         { name: 'tribeca', film: this.tribecaFilm, component: 'TribecaBadge', link: '/festival/tribeca-2026', isSimple: true },
         { name: 'berlinale', film: this.berlinaleFilm, component: 'BerlinaleBadge', link: '/festival/berlinale-2026', isSimple: true },

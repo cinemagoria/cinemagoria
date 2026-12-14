@@ -3,12 +3,14 @@ import { dbExecute } from '~~/server/utils/db'
 
 export default defineEventHandler(async (event) => {
     const query = getQuery(event)
+    // One endpoint for every edition; 2026 stays the default so existing callers keep their data.
+    const year = String(query.year) === '2027' ? 2027 : 2026
 
 
     try {
-        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Sundance Film Festival' AND festival_year = 2026`
+        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Sundance Film Festival' AND festival_year = ?`
 
-        const args: any[] = []
+        const args: any[] = [year]
 
         if (query.tmdb_id) {
             sql += ` AND tmdb_id = ?`
@@ -45,12 +47,15 @@ export default defineEventHandler(async (event) => {
                 tmdb_id: row.tmdb_id,
                 _debug_tmdb_data: row.tmdb_data,
                 ...tmdbData,
+                // The spread above nulls poster_path when TMDB has no poster: keep the official still then.
+                ...(tmdbData.poster_path || tmdbData.tmdb_poster ? {} : { poster_path: row.image_url || null }),
                 source_url: row.source_url || null
             }
         }).filter((film: any) => {
-            if (!film.release_date) return true;
-            const year = parseInt(film.release_date.split('-')[0]);
-            return year >= 2025;
+            // 2026 rows came from an unverified title scrape: old release dates there are wrong matches.
+            // Later editions are director-verified, and their Legacy titles are old films on purpose.
+            if (year !== 2026 || !film.release_date) return true;
+            return parseInt(film.release_date.split('-')[0]) >= 2025;
         });
 
         films = films.filter((f: any) => f.tmdb_id && f.title)

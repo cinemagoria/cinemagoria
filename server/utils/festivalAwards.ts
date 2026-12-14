@@ -103,7 +103,7 @@ export async function fetchFestivalAwards(festivalSlug: string, locale: Locale =
         return {
             slug: festivalSlug,
             festival_name: (result.rows[0] as any)?.festival_name || null,
-            festival_year: 2026,
+            festival_year: Number(festivalSlug.slice(-4)),
             locale,
             results,
         }
