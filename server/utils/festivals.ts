@@ -41,7 +41,13 @@ export const NAME_TO_SLUG: Record<string, string> = Object.fromEntries(
 // NOTE: festival_films has no `section` column — `category` carries the
 // section value (e.g. "QUINZAINE"); we expose it as `section` because that's
 // what the Cannes badge-routing in Hero.vue reads.
-export type FestivalStatus = Record<string, { title: string; section: string | null }>
+export type FestivalStatus = Record<string, { title: string; section: string | null; year: number }>
+
+// Editions after the default year whose page is live: their titles get the badge too, and the
+// badge links to that edition. Add an edition here when its /festival/<slug>-<year> page ships.
+const LATER_EDITIONS: Array<[festivalName: string, year: number]> = [
+    ['Sundance Film Festival', 2027],
+]
 
 export type MediaType = 'movie' | 'tv'
 
@@ -64,12 +70,16 @@ export async function getFestivalStatusByTmdbId(
     if (ids.length === 0) return {}
 
     const placeholders = ids.map(() => '?').join(', ')
+    const later = LATER_EDITIONS.filter(([, y]) => y > year)
     const result = await dbExecute({
-        sql: `SELECT festival_name, category, title, tmdb_id,
+        // Ordered by year so the latest edition of a festival wins for a title in both.
+        sql: `SELECT festival_name, festival_year, category, title, tmdb_id,
                      CASE WHEN json_valid(tmdb_data) THEN json_extract(tmdb_data, '$.media_type') END AS row_media_type
               FROM festival_films
-              WHERE festival_year = ? AND tmdb_id IN (${placeholders})`,
-        args: [year, ...ids],
+              WHERE tmdb_id IN (${placeholders})
+                AND (festival_year = ?${later.map(() => ' OR (festival_name = ? AND festival_year = ?)').join('')})
+              ORDER BY festival_year`,
+        args: [...ids, year, ...later.flat()],
     })
 
     const out: Record<string, FestivalStatus> = {}
@@ -83,6 +93,7 @@ export async function getFestivalStatusByTmdbId(
         out[key][slug] = {
             title: row.title as string,
             section: (row.category || null) as string | null,
+            year: Number(row.festival_year),
         }
     }
     return out

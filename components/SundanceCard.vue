@@ -60,7 +60,7 @@
 
       <div class="card__logo-container">
         <img 
-            src="/festivals/sundance/sundance_film_festival_2026_logo.png" 
+ :src="`/festivals/sundance/sundance_film_festival_${year}_logo.png`" 
             alt="Sundance Selection" 
             class="card__sundance-logo"
         />
@@ -92,6 +92,10 @@ export default {
     item: {
       type: Object,
       required: true,
+    },
+    year: {
+      type: Number,
+      default: 2026,
     },
     context: {
       type: String,

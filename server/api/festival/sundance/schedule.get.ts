@@ -1,7 +1,8 @@
 import { dbExecute } from '~~/server/utils/db'
-import { createError, defineEventHandler } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'h3'
 
 export default defineEventHandler(async (event) => {
+    const year = String(getQuery(event).year) === '2027' ? 2027 : 2026
 
 
     try {
@@ -13,6 +14,7 @@ export default defineEventHandler(async (event) => {
                 s.is_in_person,
                 s.is_online,
                 s.is_sold_out,
+                s.venue,
                 f.id as film_id,
                 f.title,
                 f.image_url,
@@ -22,11 +24,11 @@ export default defineEventHandler(async (event) => {
                 CASE WHEN json_valid(f.tmdb_data) THEN json_object('tmdb_poster', json_extract(f.tmdb_data, '$.tmdb_poster'), 'poster_path', json_extract(f.tmdb_data, '$.poster_path')) END AS tmdb_data
             FROM festival_screenings s
             JOIN festival_films f ON s.film_id = f.id
-            WHERE f.festival_name = 'Sundance Film Festival' AND f.festival_year = 2026
+            WHERE f.festival_name = 'Sundance Film Festival' AND f.festival_year = ?
             ORDER BY s.start_time ASC
         `
 
-        const result = await dbExecute(sql)
+        const result = await dbExecute({ sql, args: [year] })
 
         const screenings = result.rows.map((row: any) => {
             let tmdbData: any = {}
@@ -43,6 +45,7 @@ export default defineEventHandler(async (event) => {
                 is_in_person: Boolean(row.is_in_person),
                 is_online: Boolean(row.is_online),
                 is_sold_out: Boolean(row.is_sold_out),
+                venue: row.venue || null,
                 film: {
                     id: row.film_id,
                     title: row.title,
