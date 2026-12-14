@@ -32,7 +32,11 @@ async function loadHeroSources(apiKey: string, apiLang: string): Promise<HeroSou
     let tvDetailsByTmdbId = new Map<number, MinimalTv>();
 
     const [festivalsResult, tvDetailsResult] = await Promise.allSettled([
-        getFestivalStatusByTmdbId(rows.map((row: any) => row.tmdb_id)),
+        getFestivalStatusByTmdbId(
+            rows.map((row: any) => row.tmdb_id),
+            undefined,
+            Object.fromEntries(rows.map((row: any) => [String(row.tmdb_id), row.media_type === 'tv' ? 'tv' : 'movie'])),
+        ),
         loadTvDetailsCached(
             useDb(),
             rows

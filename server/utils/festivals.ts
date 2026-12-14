@@ -43,18 +43,30 @@ export const NAME_TO_SLUG: Record<string, string> = Object.fromEntries(
 // what the Cannes badge-routing in Hero.vue reads.
 export type FestivalStatus = Record<string, { title: string; section: string | null }>
 
+export type MediaType = 'movie' | 'tv'
+
+export function parseMediaType(value: unknown): MediaType | undefined {
+    return value === 'movie' || value === 'tv' ? value : undefined
+}
+
 // One indexed query (idx_festival_films_tmdb_id) resolving festival
 // membership for a batch of titles. Returns a map keyed by tmdb_id as string.
+// TMDB numbers films and series separately, so one tmdb_id can be a film and
+// an unrelated series: pass `mediaTypes` (tmdb_id → type) so a series row
+// never badges the film that shares its number, and vice versa. A row is a
+// series when its stored tmdb_data says `media_type: 'tv'`.
 export async function getFestivalStatusByTmdbId(
     tmdbIds: Array<number | string>,
     year = 2026,
+    mediaTypes?: Record<string, MediaType>,
 ): Promise<Record<string, FestivalStatus>> {
     const ids = [...new Set(tmdbIds.map(Number).filter((n) => Number.isFinite(n) && n > 0))]
     if (ids.length === 0) return {}
 
     const placeholders = ids.map(() => '?').join(', ')
     const result = await dbExecute({
-        sql: `SELECT festival_name, category, title, tmdb_id
+        sql: `SELECT festival_name, category, title, tmdb_id,
+                     CASE WHEN json_valid(tmdb_data) THEN json_extract(tmdb_data, '$.media_type') END AS row_media_type
               FROM festival_films
               WHERE festival_year = ? AND tmdb_id IN (${placeholders})`,
         args: [year, ...ids],
@@ -65,6 +77,8 @@ export async function getFestivalStatusByTmdbId(
         const slug = NAME_TO_SLUG[row.festival_name as string]
         if (!slug) continue
         const key = String(row.tmdb_id)
+        const wanted = mediaTypes?.[key]
+        if (wanted && (row.row_media_type === 'tv' ? 'tv' : 'movie') !== wanted) continue
         if (!out[key]) out[key] = {}
         out[key][slug] = {
             title: row.title as string,
