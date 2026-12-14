@@ -1735,6 +1735,12 @@ export const SUPPORTED_FESTIVALS = [
     },
     {
         id: 'sundance',
+        name: 'Sundance Film Festival 2027 (Sundance, Boulder)',
+        slug: 'sundance-2027',
+        logo_path: '/festivals/sundance/sundance_film_festival_2027_logo.png'
+    },
+    {
+        id: 'sundance',
         name: 'Sundance Film Festival 2026',
         slug: 'sundance-2026',
         logo_path: '/festivals/sundance/sundance_film_festival_2026_logo.png'
