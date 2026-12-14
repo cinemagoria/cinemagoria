@@ -115,7 +115,7 @@ const { data: tvData, error } = await useAsyncData(`tv-${route.params.id}`, asyn
     // latency. Non-fatal: null lets the Hero fall back to its cached fetch.
     const [item, festivalStatus] = await Promise.all([
       getTvShow(route.params.id),
-      $fetch(`/api/festival/status?tmdb_id=${route.params.id}`, { timeout: 5000 })
+      $fetch(`/api/festival/status?tmdb_id=${route.params.id}&media_type=tv`, { timeout: 5000 })
         .then((d) => d?.festivals || {})
         .catch(() => null),
     ]);
