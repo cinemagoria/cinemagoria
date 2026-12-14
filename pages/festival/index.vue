@@ -9,6 +9,9 @@ useHead({
 })
 
 const festivals = [
+  { slug: 'sundance-2027',  name: 'Sundance',       year: 2027, city: 'Boulder',    country: 'USA',
+    startDate: '2027-01-21', endDate: '2027-01-31', dateLabel: 'Jan 21 – 31, 2027',
+    image: '/festivals/sundance/sundance_backdrop_2027_en.webp', comingSoon: true },
   { slug: 'mardelplata-2026', name: 'Mar del Plata', year: 2026, city: 'Mar del Plata', country: 'Argentina',
     startDate: '2026-11-05', endDate: '2026-11-15', dateLabel: 'Nov 5 – 15, 2026',
     image: '/festivals/mardelplata/mardelplata_backdrop_2026_en.webp' },
