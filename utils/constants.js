@@ -1753,6 +1753,12 @@ export const SUPPORTED_FESTIVALS = [
     },
     {
         id: 'rotterdam',
+        name: 'International Film Festival Rotterdam (IFFR) 2027',
+        slug: 'rotterdam-2027',
+        logo_path: '/festivals/rotterdam/rotterdam_film_festival_2027_logo.png'
+    },
+    {
+        id: 'rotterdam',
         name: 'International Film Festival Rotterdam (IFFR) 2026',
         slug: 'rotterdam-2026',
         logo_path: '/festivals/rotterdam/rotterdam_film_festival_2026_logo.png'

@@ -60,7 +60,7 @@
 
       <div class="card__logo-container">
         <img 
- :src="`/festivals/sundance/sundance_film_festival_${year}_logo.png`" 
+ :src="`/festivals/sundance/sundance_film_festival_${item.festival_year || year}_logo.png`" 
             alt="Sundance Selection" 
             class="card__sundance-logo"
         />
