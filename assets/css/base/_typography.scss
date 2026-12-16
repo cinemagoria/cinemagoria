@@ -104,6 +104,7 @@ a {
     radial-gradient(circle at 85% 80%, rgba(139, 233, 253, 0.08), transparent 40%),
     rgba(3, 4, 6, 0.85);
   --logo-edge: inset 0 0 0 1px rgba(31, 84, 103, 0.5), inset 0 0 24px rgba(139, 233, 253, 0.04);
+  --logo-edge-hover: inset 0 0 0 1px rgba(139, 233, 253, 0.55), inset 0 0 24px rgba(139, 233, 253, 0.05);
 }
 
 @media (min-width: 2200px) {

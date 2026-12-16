@@ -551,17 +551,11 @@ $grey: #80868b;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pc-card:hover { transform: translateY(-4px); }
+  .pc-card:hover { transform: translateY(-2px); }
 
   .pc-card:hover .pc-card__face {
-    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.12);
+    box-shadow: var(--logo-edge-hover);
   }
-
-  .pc-card:hover .pc-card__face::before { opacity: 1; }
-
-  .pc-card:hover .pc-card__logo,
-  .pc-card:hover .pc-card__monogram { transform: scale(1.06); }
 
   .pc-card:hover .pc-card__name { color: $cyan; }
 
