@@ -256,13 +256,8 @@ export default {
 
 @media (hover: hover) and (pointer: fine) {
   .sp-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: var(--logo-edge-hover);
   }
-
-  .sp-card:hover::before { opacity: 1; }
-
-  .sp-card:hover .sp-logo__img { transform: scale(1.06); }
 }
 </style>

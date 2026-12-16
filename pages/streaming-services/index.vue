@@ -561,17 +561,11 @@ $grey: #80868b;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .sv-card:hover { transform: translateY(-4px); }
+  .sv-card:hover { transform: translateY(-2px); }
 
   .sv-card:hover .sv-card__face {
-    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.12);
+    box-shadow: var(--logo-edge-hover);
   }
-
-  .sv-card:hover .sv-card__face::before { opacity: 1; }
-
-  .sv-card:hover .sv-card__logo,
-  .sv-card:hover .sv-card__monogram { transform: scale(1.06); }
 
   .sv-card:hover .sv-card__name { color: $cyan; }
 
