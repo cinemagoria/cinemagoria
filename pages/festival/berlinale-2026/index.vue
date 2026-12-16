@@ -1443,14 +1443,25 @@ onMounted(async () => {
   cursor: pointer;
   transition: all 0.2s ease;
   flex-shrink: 0;
+  padding: 0; // the global button padding (0 15px) squeezed the icon to a few pixels
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 
-  &:hover {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: #000;
-    transform: scale(1.05);
+  svg { flex-shrink: 0; }
+
+  // Touch screens keep :hover after a tap, so the hover style stuck; hover only where a pointer can.
+  @media (hover: hover) {
+    &:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #000;
+      transform: scale(1.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #8BE9FD;
+    outline-offset: 2px;
   }
 }
 
