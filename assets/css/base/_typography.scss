@@ -100,8 +100,10 @@ a {
   --page-header-space-bottom: clamp(2rem, 1.6rem + 1vw, 3.2rem);
 
   --logo-surface:
-    radial-gradient(120% 140% at 12% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
-    linear-gradient(145deg, #B7F3FF 0%, #8BE9FD 34%, #5CCBE6 68%, #35A7C4 100%);
+    radial-gradient(circle at 15% 20%, rgba(31, 84, 103, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(139, 233, 253, 0.08), transparent 40%),
+    rgba(3, 4, 6, 0.85);
+  --logo-edge: inset 0 0 0 1px rgba(31, 84, 103, 0.5), inset 0 0 24px rgba(139, 233, 253, 0.04);
 }
 
 @media (min-width: 2200px) {

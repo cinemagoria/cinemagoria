@@ -44,6 +44,7 @@
                 v-if="company.logo_path"
                 :src="`${apiImgUrl}/w500${company.logo_path}`"
                 :alt="company.name"
+                :style="getLogoStyle('production', company.id, company.logo_path)"
                 class="pc-logo__img"
                 loading="lazy">
               <span v-else class="pc-name">{{ company.name }}</span>
@@ -69,6 +70,7 @@
 import carousel from '~/mixins/Carousel';
 import { isLiteMode } from '~/utils/liteMode';
 import { apiImgUrl } from '~/utils/api';
+import { getLogoStyle } from '~/utils/constants';
 
 const AUTOPLAY_INTERVAL = 10000;
 
@@ -111,6 +113,7 @@ export default {
   },
 
   methods: {
+    getLogoStyle,
     resizeEvent () {
       if (this.items) {
         this.calculateState(this.items.length);
@@ -196,6 +199,10 @@ export default {
   border-radius: 12px;
   overflow: hidden;
   background: var(--logo-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  isolation: isolate;
+  box-shadow: var(--logo-edge);
   text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -208,7 +215,7 @@ export default {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(3, 36, 44, 0.85), rgba(31, 84, 103, 0.7), transparent);
+    background: linear-gradient(90deg, transparent, #8BE9FD, #1F5467, transparent);
     opacity: 0.9;
     z-index: 3;
     pointer-events: none;
@@ -229,12 +236,11 @@ export default {
   max-width: 80%;
   max-height: 80%;
   object-fit: contain;
-  filter: brightness(0);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pc-name {
-  color: #000;
+  color: #8BE9FD;
   font-weight: 700;
   font-family: var(--font-display);
   font-size: 1.1rem;
@@ -244,8 +250,8 @@ export default {
 @media (hover: hover) and (pointer: fine) {
   .pc-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.06) saturate(1.08);
+    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
+    filter: brightness(1.12);
   }
 
   .pc-card:hover::before { opacity: 1; }

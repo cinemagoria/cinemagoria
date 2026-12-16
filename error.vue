@@ -177,7 +177,9 @@ $depth: ();
   color: #04202a;
   text-decoration: none;
   border-radius: 999px;
-  background: var(--logo-surface);
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
+    linear-gradient(145deg, #B7F3FF 0%, #8BE9FD 34%, #5CCBE6 68%, #35A7C4 100%);
   transition: transform 0.2s, box-shadow 0.2s;
 
   &:hover,

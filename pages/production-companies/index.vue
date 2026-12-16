@@ -64,6 +64,7 @@
               v-if="company.logo_path"
               :src="`${apiImgUrl}/w500${company.logo_path}`"
               :alt="company.name"
+              :style="getLogoStyle('production', company.id, company.logo_path)"
               class="pc-card__logo"
               loading="lazy"
               decoding="async">
@@ -93,6 +94,7 @@
               v-if="company.logo_path"
               :src="`${apiImgUrl}/w500${company.logo_path}`"
               :alt="company.name"
+              :style="getLogoStyle('production', company.id, company.logo_path)"
               class="pc-card__logo"
               loading="lazy"
               decoding="async">
@@ -116,7 +118,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { SUPPORTED_PRODUCTION_COMPANIES, POPULAR_PRODUCTION_COMPANIES_IDS } from '~/utils/constants';
+import { SUPPORTED_PRODUCTION_COMPANIES, POPULAR_PRODUCTION_COMPANIES_IDS, getLogoStyle } from '~/utils/constants';
 import { apiImgUrl } from '~/utils/api';
 
 const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'];
@@ -430,6 +432,8 @@ $grey: #80868b;
   border-radius: 14px;
   overflow: hidden;
   background: var(--logo-surface);
+  isolation: isolate;
+  box-shadow: var(--logo-edge);
   transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 
   &::before {
@@ -439,7 +443,7 @@ $grey: #80868b;
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(3, 36, 44, 0.85), rgba(31, 84, 103, 0.7), transparent);
+    background: linear-gradient(90deg, transparent, #8BE9FD, #1F5467, transparent);
     opacity: 0.9;
     pointer-events: none;
     transition: opacity 0.3s ease;
@@ -450,7 +454,6 @@ $grey: #80868b;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: brightness(0);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -460,7 +463,7 @@ $grey: #80868b;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: rgba(3, 36, 44, 0.82);
+  color: #8BE9FD;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -551,8 +554,8 @@ $grey: #80868b;
   .pc-card:hover { transform: translateY(-4px); }
 
   .pc-card:hover .pc-card__face {
-    box-shadow: 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.06) saturate(1.08);
+    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
+    filter: brightness(1.12);
   }
 
   .pc-card:hover .pc-card__face::before { opacity: 1; }

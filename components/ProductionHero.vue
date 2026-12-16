@@ -3,7 +3,7 @@
     <div :class="$style.card">
       <h2 v-if="title" :class="$style.title">{{ title }}</h2>
       <div v-if="logo" :class="$style.logoContainer">
-        <img :src="logo" :alt="name" :class="$style.logo" />
+        <img :src="logo" :alt="name" :class="$style.logo" :style="getLogoStyle('production', item.id, item.logo_path)" />
       </div>
       <h1 :class="$style.name">
         {{ name }}
@@ -37,7 +37,7 @@
 
 <script>
 import { apiImgUrl, followProductionCompany, unfollowProductionCompany, getFollowedProductionCompanies } from '~/utils/api';
-import { SUPPORTED_PRODUCTION_COMPANIES, ISO_TO_COUNTRY_NAME_MAP } from '~/utils/constants';
+import { SUPPORTED_PRODUCTION_COMPANIES, ISO_TO_COUNTRY_NAME_MAP, getLogoStyle } from '~/utils/constants';
 
 export default {
   props: {
@@ -104,6 +104,8 @@ export default {
   },
 
   methods: {
+    getLogoStyle,
+
     async checkFollowStatus() {
         if (!this.isAuthenticated || !this.isSupported) return;
         const userEmail = localStorage.getItem('email');
@@ -181,19 +183,35 @@ export default {
   justify-content: center;
   height: 120px;
   align-items: center;
-  background-color: #8BE9FD;
-  border-radius: 15px;;
-  padding: 1rem;
+  background: var(--logo-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  isolation: isolate;
+  box-shadow: var(--logo-edge), 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 1.6rem 2.4rem;
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8BE9FD, #1F5467, transparent);
+    opacity: 0.85;
+  }
 }
 
 .logo {
   max-height: 100%;
   max-width: 80%;
   object-fit: contain;
-  filter: none;
 }
 
 .title {
