@@ -2323,7 +2323,7 @@ export default {
     height: 6rem;
     width: auto;
     display: block;
-    filter: brightness(0) saturate(100%) invert(84%) sepia(21%) saturate(1211%) hue-rotate(179deg) brightness(101%) contrast(104%) drop-shadow(0 0 8px rgba(139, 233, 253, 0.16));
+    filter: brightness(0) saturate(100%) invert(78%) sepia(37%) saturate(371%) hue-rotate(143deg) drop-shadow(0 0 8px rgba(139, 233, 253, 0.16));
     transition: filter 0.25s ease;
   }
 

@@ -1951,6 +1951,8 @@ export default {
 
 /* ── State cards (empty / no results) ───────────────────────────── */
 .state-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1959,14 +1961,38 @@ export default {
   gap: 6px;
   min-height: 360px;
   padding: 48px 24px;
-  background: rgba(3, 4, 6, 0.6);
-  border: 1px solid rgba(139, 233, 253, 0.16);
-  border-radius: 18px;
-  backdrop-filter: blur(12px);
+  background: rgba(3, 4, 6, 0.85);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(31, 84, 103, 0.18), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(139, 233, 253, 0.08), transparent 30%);
+  border: 1px solid rgba(31, 84, 103, 0.5);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(139, 233, 253, 0.04);
 
-  &.inset { min-height: 320px; border-radius: 14px; background: transparent; border: none; backdrop-filter: none; }
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8BE9FD, #1F5467, transparent);
+    opacity: 0.85;
+  }
 
-  .state-icon { width: 72px; height: 72px; opacity: 0.5; margin-bottom: 14px; }
+  &.inset {
+    min-height: 320px;
+    border-radius: 14px;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    box-shadow: none;
+
+    &::before { display: none; }
+  }
+
+  .state-icon { width: clamp(130px, 22vw, 180px); height: auto; margin-bottom: 14px; }
   h3 { color: #fff; font-size: 18px; font-weight: 700; margin: 0; }
   p { color: #a0aab2; font-size: 14px; font-weight: 300; margin: 4px 0 18px; }
 }

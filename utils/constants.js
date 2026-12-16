@@ -1180,7 +1180,6 @@ export const SUPPORTED_PRODUCTION_COMPANIES = {
     6531: { id: 6531, name: 'Parts & Labor', slug: 'parts-labor' },
     34456: { id: 34456, name: 'Rooks Nest Entertainment', slug: 'rooks-nest-entertainment', logo_path: '/8M1gePvKplgyHRD5WWfONbWOAuk.png' },
     61011: { id: 61011, name: 'Scythia Films', slug: 'scythia-films', logo_path: '/kDPeollsOtUtGqqEF4P29NwEjf5.png' },
-    79434: { id: 79434, name: 'Code Red Productions', slug: 'code-red-productions', logo_path: '/Arvz4tu5nMsQyuNxXsbPh4jrMms.png' },
     79435: { id: 79435, name: 'Mott Street Pictures', slug: 'mott-street-pictures' },
     17032: { id: 17032, name: 'Barry Mendel Productions', slug: 'barry-mendel-productions' },
     85140: { id: 85140, name: 'Borderline Presents', slug: 'borderline-presents', logo_path: '/MCCWEqtp5SFXX2bZiaFCyFdLL3.png' },
@@ -1696,6 +1695,65 @@ export const POPULAR_PRODUCTION_COMPANIES_IDS = [
     25,
     923,
 ];
+const LOGO_TONES = {
+    production: {
+        darkPlate: '90:9:99,104:9:100,284:9:80,694:13:100,762:9:82,1224:9:38,5106:9:44,6748:35:100,8117:9:100,9335:9:98,10157:9:100,12267:9:98,12886:9:98,28849:9:100,54306:9:100,58568:25:100,88455:9:90,101082:9:67,114874:9:44,123620:49:68,134167:9:100,144458:9:85,191272:9:93',
+        detail: '17:6:78,171:4:78,174:6:78,278:2:100,350:0:52,860:20:100,1088:1:86,5369:0:100,5656:14:100,7396:13:100,7981:0:79,10338:0:100,10924:26:100,10946:2:89,19551:25:100,21742:0:66,23406:68:100,27467:7:88,29566:0:76,76907:0:100,93062:0:100,106250:5:100,106786:1:79,119153:0:100,123192:15:94,142269:2:66,169906:0:100,195800:7:100,225299:39:83,251064:0:24',
+        detailInverted: '21:4:92,49:0:81,105:10:90,119:0:100,239:50:100,313:19:98,356:0:100,420:0:100,423:16:78,675:59:100,726:17:100,850:0:88,889:1:84,1382:0:100,1504:45:100,1558:16:71,2364:21:98,2373:14:93,2466:72:89,2481:22:100,2673:11:100,4606:0:51,4740:0:97,5056:0:93,5420:39:90,5746:32:88,5798:7:100,5975:0:44,6274:81:100,7076:2:66,7220:20:76,7584:0:100,8087:0:77,8147:0:52,8601:0:100,9195:16:71,10221:0:80,10246:0:80,11199:86:100,11395:0:100,11590:0:74,11835:19:70,12023:0:100,12087:0:100,12365:15:92,12431:0:85,20960:0:81,22213:47:89,23449:14:79,32299:4:80,39004:25:91,41694:7:100,51112:29:63,53509:0:100,53874:0:67,65906:8:87,71633:60:79,73017:57:100,73116:9:92,76992:4:100,77440:44:86,80970:34:87,82659:15:100,89386:13:100,90907:0:100,91335:0:100,93758:0:57,96105:0:79,96540:0:93,97696:1:50,101932:2:100,102938:0:100,104946:0:100,105382:4:100,106754:0:100,114338:22:88,117672:43:84,121192:4:47,126588:58:80,132726:27:100,135436:20:100,148495:41:78,161019:0:100,161949:25:64,166802:0:91,167232:63:100,182803:0:76,184518:23:78,189950:46:98,216687:32:84,217564:0:86,226500:55:100,247617:49:92,261588:0:100',
+        lightPlate: '616:9:91,805:9:78,1992:9:99,2467:9:72,4253:9:84,7345:9:60,7625:9:98,7777:9:100,10058:9:100,16853:9:100,24372:9:99,61011:21:88,61791:9:83,73895:9:69,85140:9:100,104213:9:78,111422:9:100,161357:9:89,214539:9:100',
+        thin: '35,45,80,235,308,435,1205,2432,10441,11008,12292,20037,22842,37871,85284,89261,95149,95713,100640,107897,109875,125055,135312,138287,162439,172841,209127,223013,223834,225300,225614,229472,251063',
+    },
+    streaming: {
+        darkPlate: '2:19:92,7:47:99,10:45:98,43:13:82,73:19:93,80:9:100,83:61:99,87:15:95,100:55:98,123:9:100,143:9:76,190:73:100,191:9:89,211:15:42,212:55:99,251:9:93,257:39:98,258:9:100,283:53:100,309:33:99,332:47:99,526:17:66,634:9:85,635:9:54,1853:11:99,1854:9:78,1855:9:93,2239:9:26,2285:15:77,2383:9:93',
+        detailInverted: '157:9:89,528:0:100,582:0:68,633:2:95,1825:0:100,1968:0:54',
+        detail: '1852:0:100',
+        lightPlate: '3:9:42,25:9:98,34:9:65,79:9:82,151:19:93,188:9:71,192:9:79,207:9:86,209:9:100,583:9:63,584:9:56,636:9:91,2528:9:78',
+    },
+};
+
+const LOGO_TONE_INDEX = Object.fromEntries(Object.entries(LOGO_TONES).map(([kind, tones]) => [
+    kind,
+    new Map(Object.entries(tones).flatMap(([tone, list]) => list.split(',').map((entry) => {
+        const [id, low, high] = entry.split(':').map(Number);
+        return [id, { tone, low: low / 100, high: high / 100 }];
+    }))),
+]));
+
+const LOGO_CYAN = 'sepia(0.37) saturate(3.71) hue-rotate(143deg)';
+const LOGO_FLAT = `brightness(0) invert(0.78) ${LOGO_CYAN}`;
+
+function logoToneFilter({ tone, low, high }) {
+    const plate = tone.endsWith('Plate');
+    const floor = plate ? 0 : 0.35;
+    const peak = plate ? 1 : 0.78;
+    const slope = (1 - floor) / (high - low);
+    const contrast = 1 - 2 * peak * (floor - slope * low);
+    const steps = ['grayscale(1)'];
+    if (tone === 'lightPlate' || tone === 'detailInverted') steps.push('invert(1)');
+    steps.push(`brightness(${(peak * slope / contrast).toFixed(3)})`, `contrast(${contrast.toFixed(3)})`);
+    if (plate) steps.push('brightness(0.78)');
+    return `${steps.join(' ')} ${LOGO_CYAN}`;
+}
+
+export function getLogoStyle(kind, id, logoPath) {
+    if (kind === 'streaming' && STREAMING_CUSTOM_LOGOS[id]) return { filter: LOGO_FLAT };
+
+    const known = kind === 'streaming'
+        ? STREAMING_PROVIDERS.find(provider => provider.id === Number(id))
+        : SUPPORTED_PRODUCTION_COMPANIES[id];
+    if (!known || known.logo_path !== logoPath) {
+        return { filter: `${logoToneFilter({ tone: 'detail', low: 0, high: 1 })} drop-shadow(0 0 1.5px #8BE9FD)` };
+    }
+
+    const entry = LOGO_TONE_INDEX[kind].get(Number(id));
+    if (!entry) return { filter: LOGO_FLAT };
+    if (entry.tone === 'thin') return { filter: `${LOGO_FLAT} drop-shadow(0 0 0 #8BE9FD) drop-shadow(0 0 0 #8BE9FD)` };
+    return {
+        filter: logoToneFilter(entry),
+        mixBlendMode: entry.tone.endsWith('Plate') ? 'screen' : 'normal',
+    };
+}
+
 export function getStreamingProviderBySlug(slug) {
     return STREAMING_PROVIDERS.find(
         provider => provider.slug === slug

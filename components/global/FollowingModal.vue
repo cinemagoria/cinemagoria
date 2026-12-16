@@ -90,7 +90,7 @@
                       </svg>
                     </button>
                     <div v-show="person.profile_path && !imageLoadStates[`person-${person.person_id}`]" :class="$style.posterLoader">
-                      <Loader :size="44" color="#000" />
+                      <Loader :size="44" color="#8BE9FD" />
                     </div>
                     <img
                       v-if="person.profile_path"
@@ -144,7 +144,7 @@
                     </svg>
                   </button>
                   <div v-show="show.poster_path && !imageLoadStates[`tv-${show.tv_id}`]" :class="$style.posterLoader">
-                    <Loader :size="44" color="#000" />
+                    <Loader :size="44" color="#8BE9FD" />
                   </div>
                   <img
                     v-if="show.poster_path"
@@ -198,7 +198,7 @@
                     </svg>
                   </button>
                   <div v-show="company.logo_path && !imageLoadStates[`company-${company.company_id}`]" :class="$style.posterLoader">
-                    <Loader :size="44" color="#000" />
+                    <Loader :size="44" color="#8BE9FD" />
                   </div>
                   <img
                     v-if="company.logo_path"
@@ -206,6 +206,7 @@
                     :alt="company.company_name"
                     loading="lazy"
                     decoding="async"
+                    :style="getLogoStyle('production', company.company_id, company.logo_path)"
                     :class="[$style.companyLogo, { [$style.loaded]: imageLoadStates[`company-${company.company_id}`] }]"
                     @load="handleImageLoad(`company-${company.company_id}`)"
                     @error="onImageError($event, `company-${company.company_id}`)"
@@ -249,7 +250,7 @@
                     </svg>
                   </button>
                   <div v-show="streamingLogo(service) && !imageLoadStates[`streaming-${service.provider_id}`]" :class="$style.posterLoader">
-                    <Loader :size="44" color="#000" />
+                    <Loader :size="44" color="#8BE9FD" />
                   </div>
                   <img
                     v-if="streamingLogo(service)"
@@ -257,6 +258,7 @@
                     :alt="service.provider_name"
                     loading="lazy"
                     decoding="async"
+                    :style="getLogoStyle('streaming', service.provider_id, service.logo_path)"
                     :class="[
                       isWordmarkLogo(service) ? $style.companyLogo : $style.providerIcon,
                       { [$style.loaded]: imageLoadStates[`streaming-${service.provider_id}`] }
@@ -366,7 +368,7 @@ import {
   unfollowProductionCompany, 
   followProductionCompany 
 } from '~/utils/api';
-import { STREAMING_PROVIDERS, STREAMING_CUSTOM_LOGOS } from '~/utils/constants';
+import { STREAMING_PROVIDERS, STREAMING_CUSTOM_LOGOS, getLogoStyle } from '~/utils/constants';
 import Loader from '@/components/Loader';
 
 export default {
@@ -785,6 +787,8 @@ export default {
       this.$router.push(`/tv/${tvId}`);
     },
 
+    getLogoStyle,
+
     streamingLogo(service) {
       const custom = STREAMING_CUSTOM_LOGOS[service.provider_id];
       if (custom) return custom;
@@ -1054,7 +1058,6 @@ export default {
   object-fit: contain;
   padding: 14px;
   background: transparent;
-  filter: brightness(0);
 }
 
 .providerIcon {
@@ -1070,14 +1073,15 @@ export default {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 16px;
+  padding: 10px;
   background: transparent;
-  filter: none;
 }
 
 .cardImage {
   position: relative;
   background: var(--logo-surface);
+  box-shadow: var(--logo-edge);
+  isolation: isolate;
   border-radius: 10px;
   padding-top: 140%;
   cursor: pointer;
@@ -1138,7 +1142,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #03242C;
+  color: #8BE9FD;
   padding: 1rem;
   text-align: center;
 }
@@ -1152,7 +1156,7 @@ export default {
   text-transform: uppercase;
   text-wrap: balance;
   word-break: break-word;
-  color: #03242C;
+  color: #8BE9FD;
 }
 
 .cardContent {

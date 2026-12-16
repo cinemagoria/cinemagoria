@@ -39,6 +39,7 @@
                 v-if="getLogoUrl(platform)"
                 :src="getLogoUrl(platform)"
                 :alt="platform.name"
+                :style="getLogoStyle('streaming', platform.id, platform.logo_path)"
                 :class="['sp-logo__img', { 'sp-logo__img--large': platform.id === 11 || platform.id === 99 }]"
                 loading="lazy">
               <span v-else class="sp-name">{{ platform.name }}</span>
@@ -64,7 +65,7 @@
 import carousel from '~/mixins/Carousel';
 import { isLiteMode } from '~/utils/liteMode';
 import { apiImgUrl } from '~/utils/api';
-import { STREAMING_CUSTOM_LOGOS } from '~/utils/constants';
+import { STREAMING_CUSTOM_LOGOS, getLogoStyle } from '~/utils/constants';
 
 const AUTOPLAY_INTERVAL = 10000;
 
@@ -108,6 +109,7 @@ export default {
   },
 
   methods: {
+    getLogoStyle,
     getLogoUrl (platform) {
       const customLogo = this.customLogos[platform.id];
       if (customLogo) return customLogo;
@@ -196,7 +198,11 @@ export default {
   height: 95px;
   border-radius: 12px;
   overflow: hidden;
-  background: #333;
+  background: var(--logo-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  isolation: isolate;
+  box-shadow: var(--logo-edge);
   text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -209,7 +215,7 @@ export default {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(3, 36, 44, 0.85), rgba(31, 84, 103, 0.7), transparent);
+    background: linear-gradient(90deg, transparent, #8BE9FD, #1F5467, transparent);
     opacity: 0.9;
     z-index: 3;
     pointer-events: none;
@@ -224,7 +230,6 @@ export default {
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  background: var(--logo-surface);
 }
 
 .sp-logo__img {
@@ -233,7 +238,6 @@ export default {
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: brightness(0);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
   &--large {
@@ -243,7 +247,7 @@ export default {
 }
 
 .sp-name {
-  color: #03242C;
+  color: #8BE9FD;
   font-weight: 700;
   font-family: var(--font-display);
   font-size: 1rem;
@@ -253,8 +257,8 @@ export default {
 @media (hover: hover) and (pointer: fine) {
   .sp-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 34px -14px rgba(139, 233, 253, 0.6);
-    filter: brightness(1.06) saturate(1.08);
+    box-shadow: var(--logo-edge), 0 16px 34px -14px rgba(139, 233, 253, 0.6);
+    filter: brightness(1.12);
   }
 
   .sp-card:hover::before { opacity: 1; }
