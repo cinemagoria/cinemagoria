@@ -402,12 +402,21 @@ const openDays = ref(new Set());
 const CATEGORY_ORDER = [
     'Tiger Competition',
     'Big Screen Competition',
+    'Tiger Short Competition',
     'Bright Future',
     'Harbour',
     'Limelight',
     'What Is Cinema Again?',
     'Cinema Regained',
     'Short & Mid-length',
+    'Focus: Analog Nightmares 2.0',
+    'Focus: Andrej Zdravič',
+    'Focus: Jordan Strafer',
+    'Focus: Kalle Boman',
+    'Displacement Film Fund',
+    'Preludes',
+    'RTM',
+    'Education',
     'Specials',
 ];
 
