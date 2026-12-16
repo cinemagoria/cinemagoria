@@ -26,7 +26,7 @@ function presentFields(json: unknown) {
 
 async function loadFeatured() {
     const result = await dbExecute({
-        sql: `SELECT f.id, f.festival_name, f.title, f.category, f.description, f.image_url, f.director,
+        sql: `SELECT f.id, f.festival_name, f.festival_year, f.title, f.category, f.description, f.image_url, f.director,
                      f.runtime_minutes, f.tmdb_id, f.imdb_id, ${CARD_DATA}
               FROM festival_featured x
               JOIN festival_films f ON f.id = x.film_id
@@ -38,6 +38,7 @@ async function loadFeatured() {
         .map((row) => ({
             ...slimFestivalFilm(mapFestivalRow({ ...row, tmdb_data: presentFields(row.tmdb_data) })),
             festival_source: NAME_TO_SLUG[row.festival_name as string],
+            festival_year: Number(row.festival_year),
         }))
         .filter((film) => film.festival_source && String(film.title || '').trim())
 }

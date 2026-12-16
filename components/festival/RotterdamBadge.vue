@@ -1,14 +1,18 @@
 <template>
   <div :class="$style.badge">
     <img 
-      src="/festivals/rotterdam/rotterdam_film_festival_2026_logo.png"
+      :src="`/festivals/rotterdam/rotterdam_film_festival_${year}_logo.png`"
       width="250"
       height="150" 
-      alt="Rotterdam Film Festival 2026" 
+      :alt="`Rotterdam Film Festival ${year}`" 
       :class="$style.logo"
     />
   </div>
 </template>
+
+<script setup>
+defineProps({ year: { type: Number, default: 2026 } });
+</script>
 
 <style lang="scss" module>
 .badge {

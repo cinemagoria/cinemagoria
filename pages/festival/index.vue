@@ -9,6 +9,9 @@ useHead({
 })
 
 const festivals = [
+  { slug: 'rotterdam-2027', name: 'Rotterdam',      year: 2027, city: 'Rotterdam',  country: 'Netherlands',
+    startDate: '2027-01-28', endDate: '2027-02-07', dateLabel: 'Jan 28 – Feb 7, 2027',
+    image: '/festivals/rotterdam/rotterdam_backdrop_2027_en.webp' },
   { slug: 'sundance-2027',  name: 'Sundance',       year: 2027, city: 'Boulder',    country: 'USA',
     startDate: '2027-01-21', endDate: '2027-01-31', dateLabel: 'Jan 21 – 31, 2027',
     image: '/festivals/sundance/sundance_backdrop_2027_en.webp' },

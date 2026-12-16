@@ -18,12 +18,13 @@ interface DatabaseRow {
 
 export default defineEventHandler(async (event) => {
     const query = getQuery(event)
-
+    // One endpoint for every edition; 2026 stays the default so existing callers keep their data.
+    const year = String(query.year) === '2027' ? 2027 : 2026
 
     try {
-        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Rotterdam Film Festival' AND festival_year = 2026`
+        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Rotterdam Film Festival' AND festival_year = ?`
 
-        const args: any[] = []
+        const args: any[] = [year]
 
         if (query.tmdb_id) {
             sql += ` AND tmdb_id = ?`
