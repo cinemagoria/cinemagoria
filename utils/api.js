@@ -1690,20 +1690,19 @@ export async function search(query, page = 1) {
 
         const results = multiResponse.data.results;
 
-        const festivalMatch = SUPPORTED_FESTIVALS.find(f =>
+        // Every edition that matches (Sundance 2027 and 2026), keyed by slug: editions share an id.
+        const festivalMatches = SUPPORTED_FESTIVALS.filter(f =>
             f.name.toLowerCase().includes(query.toLowerCase()) ||
             f.slug.toLowerCase().includes(query.toLowerCase())
         );
 
-        if (festivalMatch) {
-            results.unshift({
-                id: festivalMatch.id,
-                name: festivalMatch.name,
-                media_type: 'festival',
-                logo_path: festivalMatch.logo_path,
-                slug: festivalMatch.slug
-            });
-        }
+        results.unshift(...festivalMatches.map(f => ({
+            id: f.slug,
+            name: f.name,
+            media_type: 'festival',
+            logo_path: f.logo_path,
+            slug: f.slug
+        })));
 
         results.forEach(item => {
             if (item.vote_average) {
