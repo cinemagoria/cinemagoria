@@ -60,7 +60,7 @@
 
       <div class="card__logo-container">
         <img 
-            src="/festivals/rotterdam/rotterdam_film_festival_2026_logo.png" 
+            :src="`/festivals/rotterdam/rotterdam_film_festival_${item.festival_year || year}_logo.png`" 
             alt="Rotterdam Selection" 
             class="card__rotterdam-logo"
         />
@@ -92,6 +92,10 @@ export default {
     item: {
       type: Object,
       required: true,
+    },
+    year: {
+      type: Number,
+      default: 2026,
     },
     context: {
       type: String,

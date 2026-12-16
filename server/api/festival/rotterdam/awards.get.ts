@@ -1,4 +1,4 @@
-import { defineEventHandler } from 'h3'
+import { defineEventHandler, getQuery } from 'h3'
 import { fetchFestivalAwards } from '~~/server/utils/festivalAwards'
 
-export default defineEventHandler(() => fetchFestivalAwards('rotterdam-2026'))
+export default defineEventHandler((event) => fetchFestivalAwards(String(getQuery(event).year) === '2027' ? 'rotterdam-2027' : 'rotterdam-2026'))

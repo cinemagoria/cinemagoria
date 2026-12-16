@@ -47,6 +47,7 @@ export type FestivalStatus = Record<string, { title: string; section: string | n
 // badge links to that edition. Add an edition here when its /festival/<slug>-<year> page ships.
 const LATER_EDITIONS: Array<[festivalName: string, year: number]> = [
     ['Sundance Film Festival', 2027],
+    ['Rotterdam Film Festival', 2027],
 ]
 
 export type MediaType = 'movie' | 'tv'
