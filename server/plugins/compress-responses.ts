@@ -24,6 +24,10 @@ export default defineNitroPlugin((nitroApp) => {
     const req = event.node.req
     const res = event.node.res
     if (req.method === 'HEAD' || res.getHeader('Content-Encoding')) return
+    // Internal fetches (node-mock-http requests carry __unenv__) never leave the process, and
+    // their callers read the body raw: Nuxt's error page render does res.text() without
+    // decompressing, so a compressed 404/500 page reached the browser as garbage.
+    if ('__unenv__' in req) return
 
     let body = response.body
     if (Array.isArray(body) || body?.constructor === Object) {
