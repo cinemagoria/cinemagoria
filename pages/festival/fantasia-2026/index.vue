@@ -1444,11 +1444,16 @@ onMounted(async () => {
 .carousel-prev-leave-to   { opacity: 0; transform: translateX(60px); }
 
 @media (max-width: 600px) {
-  .carousel-wrapper { gap: 0.5rem; }
-  .carousel-card { padding: 1.5rem 1.2rem; min-height: 280px; }
+  // Full-width card: the arrows and dots sit in a row inside its bottom edge instead of beside it.
+  .carousel-wrapper { position: relative; gap: 0; }
+  .carousel-track { min-height: 0; }
+  .carousel-card { padding: 1.5rem 1.2rem 4.5rem; min-height: 300px; }
   .carousel-card-header h3 { font-size: 1.15rem; }
-  .carousel-arrow { width: 36px; height: 36px; }
+  .carousel-arrow { position: absolute; bottom: 14px; z-index: 2; width: 36px; height: 36px; }
+  .carousel-arrow.left { left: 14px; }
+  .carousel-arrow.right { right: 14px; }
   .carousel-arrow svg { width: 18px; height: 18px; }
+  .carousel-dots { position: relative; z-index: 2; height: 36px; align-items: center; margin: -50px 0 14px; }
 }
 
 /* ── Shared card content styles ───────────── */
