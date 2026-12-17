@@ -158,5 +158,13 @@
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797247702/cinemagoria/backdrops/hero_1514328.webp",
     "poster_path": "/36vsIO0FkNNm9CfzDQargqWjktC.jpg",
     "force_enrichment": true
+  },
+  {
+    "tmdb_id": 1570733,
+    "media_type": "movie",
+    "trailer_key": "P5Op4JryfQw",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797448101/cinemagoria/backdrops/hero_1570733.webp",
+    "poster_path": "/kkRIRPeq5JV6joQyDR10kSCsiQW.jpg",
+    "force_enrichment": true
   }
 ]
