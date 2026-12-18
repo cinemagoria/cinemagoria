@@ -14,6 +14,7 @@ export default defineEventHandler(async (event) => {
     { loc: '/news', priority: '0.8', changefreq: 'daily' },
     { loc: '/noir', priority: '0.8', changefreq: 'weekly' },
     { loc: '/festival', priority: '0.8', changefreq: 'weekly' },
+    { loc: '/festival/past-editions', priority: '0.5', changefreq: 'monthly' },
     { loc: '/contact', priority: '0.3', changefreq: 'monthly' },
     { loc: '/usage-policies', priority: '0.2', changefreq: 'monthly' },
     { loc: '/changelog', priority: '0.3', changefreq: 'monthly' },
