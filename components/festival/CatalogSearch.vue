@@ -62,6 +62,7 @@
 // Find-in-page for a festival catalog. It reads the cards already rendered in
 // the tab it sits in, so it makes no request and costs nothing until opened.
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { fold } from '~/utils/textFilter';
 
 const MAX_RESULTS = 12;
 const HIT_CLASS = 'catalog-search-hit';
@@ -75,8 +76,6 @@ const active = ref(0);
 const index = ref([]);
 let hitEl = null;
 let hitTimer = null;
-
-const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // The catalog is whatever wraps this component: one pass over its cards.
 function buildIndex () {

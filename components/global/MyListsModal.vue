@@ -2,10 +2,10 @@
   <div v-if="visible" :class="$style.overlay" @click.self="close">
     <div :class="$style.modal" role="dialog" aria-modal="true" aria-labelledby="my-lists-title">
       <header :class="$style.head">
-        <div :class="$style.headText">
+        <ListSearch v-model="listQuery" boxed :class="$style.headText">
           <h2 id="my-lists-title" :class="$style.title">{{ modalTitle }}</h2>
           <p v-if="modalSubtitle" :class="$style.subtitle">{{ modalSubtitle }}</p>
-        </div>
+        </ListSearch>
         <button type="button" @click="close" :class="$style.close" aria-label="Cerrar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
@@ -17,7 +17,7 @@
         <span :class="$style.undoTimer"></span>
       </div>
 
-      <div :class="$style.body">
+      <div ref="body" :class="$style.body" :style="listQuery ? { flex: `0 1 ${bodyHeight}px` } : null">
         <div v-if="loading" :class="$style.loader">
           <Loader :size="44" color="#8BE9FD" />
         </div>
@@ -34,7 +34,7 @@
           </button>
 
           <div
-            v-if="itemToAdd && !Array.isArray(itemsToAdd)"
+            v-if="itemToAdd && !Array.isArray(itemsToAdd) && textMatches('Mi Lista', listQuery)"
             :class="[$style.row, $style.selectable, { [$style.selected]: watchlistSelected }]"
             role="checkbox"
             :aria-checked="watchlistSelected ? 'true' : 'false'"
@@ -55,7 +55,7 @@
           </div>
 
           <div
-            v-for="list in lists"
+            v-for="list in visibleLists"
             :key="list.id"
             :class="[$style.row, { [$style.selectable]: itemToAdd || itemsToAdd, [$style.selected]: isListSelected(list.id), [$style.editing]: editingListId === list.id }]"
             :role="itemToAdd || itemsToAdd ? 'checkbox' : 'link'"
@@ -121,6 +121,7 @@
         </div>
 
         <p v-if="!loading && lists.length === 0 && !itemToAdd && !itemsToAdd" :class="$style.empty">Comienza creando tu primera colección.</p>
+        <p v-else-if="!loading && listQuery && !visibleLists.length && !(itemToAdd && textMatches('Mi Lista', listQuery))" :class="$style.empty" role="status">Ninguna colección coincide con “{{ listQuery.trim() }}”</p>
       </div>
 
       <footer v-if="itemToAdd || Array.isArray(itemsToAdd)" :class="$style.foot">
@@ -135,19 +136,24 @@
 
 <script>
 import Loader from '@/components/Loader';
+import ListSearch from '~/components/global/ListSearch.vue';
 
 
 import { mapItemToDbPayload } from '~/utils/itemMapper';
+import { textMatches } from '~/utils/textFilter';
 
 export default {
   components: {
-    Loader
+    Loader,
+    ListSearch
   },
   data() {
     return {
       visible: false,
       loading: false,
       lists: [],
+      listQuery: '',
+      bodyHeight: 0,
       itemToAdd: null,
       itemsToAdd: null,
       addedLists: [],
@@ -167,6 +173,9 @@ export default {
   },
   
   computed: {
+    visibleLists() {
+      return this.lists.filter(list => textMatches(list.name, this.listQuery));
+    },
     tursoBackendUrl() {
       return this.$config.public.tursoBackendUrl;
     },
@@ -193,6 +202,13 @@ export default {
     }
   },
 
+  watch: {
+    // The modal is centered: hold the height it had so it stays put while filtering.
+    listQuery(query, previous) {
+      if (query && !previous) this.bodyHeight = this.$refs.body?.offsetHeight || 0;
+    }
+  },
+
   mounted() {
     this.$bus.$on('show-my-lists-modal', this.show);
     this.$bus.$on('show-add-to-list-modal', this.showAddMode);
@@ -209,6 +225,8 @@ export default {
   },
 
   methods: {
+    textMatches,
+
     async show(options = {}) {
       if (!options || !options.keepContext) {
           this.itemToAdd = null;
@@ -394,6 +412,7 @@ export default {
     },
 
     async handleNewList(newList) {
+        this.listQuery = '';
         await this.fetchLists();
         if (this.itemToAdd || this.itemsToAdd) {
              if (!this.selectedListIds.includes(newList.id)) {
@@ -660,6 +679,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .headText {
+  flex: 1;
   min-width: 0;
 }
 
