@@ -268,20 +268,22 @@
                 </button>
 
                 <transition name="fade">
-                  <div v-if="showAddListMenu" class="add-list-menu" @wheel.stop>
-                    <div class="menu-header">Save to</div>
+                  <div v-if="showAddListMenu" class="add-list-menu" @wheel.stop @touchstart.stop @touchend.stop>
+                    <ListSearch v-model="listQuery" class="menu-header">Save to</ListSearch>
                     
-                    <button class="menu-option" @click.stop.prevent="handleToggleFavorite">
-                      <div class="checkbox">
-                        <svg v-if="membership.inWatchlist || isFavorite" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8BE9FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                      </div>
-                      <span>Watchlist</span>
-                    </button>
+                    <template v-if="textMatches('Watchlist', listQuery)">
+                      <button class="menu-option" @click.stop.prevent="handleToggleFavorite">
+                        <div class="checkbox">
+                          <svg v-if="membership.inWatchlist || isFavorite" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8BE9FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <span>Watchlist</span>
+                      </button>
 
-                    <div class="divider"></div>
+                      <div class="divider"></div>
+                    </template>
                     
-                    <div v-if="userLists.length > 0" class="list-scroll-area">
-                       <div v-for="list in userLists" :key="list.id">
+                    <div v-if="visibleLists.length > 0" class="list-scroll-area">
+                       <div v-for="list in visibleLists" :key="list.id">
                            <button 
                               class="menu-option"
                               @click="toggleListMembership(list)">
@@ -293,6 +295,7 @@
                        </div>
                        <div class="divider"></div>
                     </div>
+                    <p v-else-if="listQuery && !textMatches('Watchlist', listQuery)" class="no-lists-match" role="status">No lists match “{{ listQuery.trim() }}”</p>
 
                     <button class="menu-option create-new" @click="openCreateListModal">
                       <span class="plus">+</span> Create New List
@@ -533,6 +536,8 @@
 <script>
 import { name, stars, yearStart, yearEnd, cert, backdrop, poster, trailer, id, genres, type, runtime } from '~/mixins/Details';
 import { mapItemToDbPayload } from '~/utils/itemMapper';
+import { textMatches } from '~/utils/textFilter';
+import ListSearch from '~/components/global/ListSearch.vue';
 import { FIRST_PARTY_SOURCE } from '~/utils/newsSources';
 import Filters from '~/mixins/Filters';
 import Modal from '~/components/Modal';
@@ -677,6 +682,7 @@ function mapFestivalsToFields(festivals, itemId, itemName) {
 
 export default {
   components: {
+    ListSearch,
     Modal,
     Loader,
     SundanceBadge,
@@ -794,6 +800,7 @@ export default {
       
 
       showAddListMenu: false,
+      listQuery: '',
       userLists: [],
       membership: { inWatchlist: false, lists: [] },
       ...initialFestivalFields,
@@ -850,6 +857,9 @@ export default {
   },
 
   computed: {
+    visibleLists() {
+      return this.userLists.filter(list => textMatches(list.name, this.listQuery));
+    },
     MANUAL_OVERVIEWS() { return MANUAL_OVERVIEWS; },
     heroItem() {
       if (this.items && this.items.length > 0) {
@@ -1025,6 +1035,16 @@ export default {
       if (val && this.isHomepage) {
         this.startAutoAdvance();
       }
+    },
+    // The carousel must not swap the title while the user is picking a list for it.
+    showAddListMenu(isOpen) {
+      if (isOpen && this.isHomepage && !this.autoAdvancePaused) {
+        this._addListMenuPausedAutoAdvance = true;
+        this.toggleAutoAdvance();
+      } else if (!isOpen && this._addListMenuPausedAutoAdvance) {
+        this._addListMenuPausedAutoAdvance = false;
+        if (this.autoAdvancePaused) this.toggleAutoAdvance();
+      }
     }
   },
 
@@ -1040,6 +1060,7 @@ export default {
   },
 
   methods: {
+    textMatches,
     fmtMin(m) {
       const r = Math.round(m || 0);
       if (r < 0) return '0m';
@@ -4379,6 +4400,15 @@ export default {
   align-items: center;
   justify-content: center;
   margin-right: 10px;
+}
+
+.no-lists-match {
+  margin: 0;
+  padding: 12px 15px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: #8F989E;
+  overflow-wrap: anywhere;
 }
 
 .list-name {
