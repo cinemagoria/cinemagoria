@@ -1,5 +1,15 @@
 <script setup>
-useHead({
+// Also rendered by past-editions.vue, so every card lives in this single list.
+const { past: isPastView } = defineProps({ past: Boolean })
+
+useHead(isPastView ? {
+  title: 'Cinemagoria — Past Festival Editions',
+  meta: [
+    { name: 'description', content: 'Earlier editions of the film festivals covered on Cinemagoria, grouped by year.' },
+    { property: 'og:title', content: 'Cinemagoria — Past Festival Editions' },
+    { property: 'og:description', content: 'Earlier editions of the film festivals covered on Cinemagoria, grouped by year.' },
+  ],
+} : {
   title: 'Cinemagoria — Film Festivals: Curated Selections from World Festivals',
   meta: [
     { name: 'description', content: 'Explore curated selections from the world\'s leading film festivals on Cinemagoria — BAFICI, BIFFF, Cannes, Venice, Berlin, and more.' },
@@ -125,8 +135,14 @@ const getStatusMeta = (f) => {
     if (days === 0) detail = 'Starts today'
     else if (days === 1) detail = 'Starts tomorrow'
     else if (days < 7) detail = `In ${days} days`
-    else if (days < 30) detail = `In ${Math.round(days / 7)} weeks`
-    else detail = `In ${Math.round(days / 30)} months`
+    else if (days < 30) {
+      const w = Math.round(days / 7)
+      detail = `In ${w} ${w === 1 ? 'week' : 'weeks'}`
+    }
+    else {
+      const m = Math.round(days / 30)
+      detail = `In ${m} ${m === 1 ? 'month' : 'months'}`
+    }
     return { status, chipLabel: 'Upcoming', detail }
   }
   if (status === 'live') {
@@ -149,18 +165,33 @@ const getStatusMeta = (f) => {
   return { status, chipLabel: 'Ended', detail }
 }
 
+// Once it ends, an edition leaves the hub when a newer one of the same festival is listed (same slug
+// before the year), or 14 months after it ended: by then the next one went uncovered.
+const PAST_AFTER_MONTHS = 14
+const festivalKey = (f) => f.slug.replace(/-\d{4}$/, '')
+const isPastEdition = (f) => {
+  if (getStatus(f) !== 'ended') return false
+  if (festivals.some(o => festivalKey(o) === festivalKey(f) && o.year > f.year)) return true
+  const limit = new Date(f.endDate)
+  limit.setMonth(limit.getMonth() + PAST_AFTER_MONTHS)
+  return today > limit
+}
+
+const latestEditions = festivals.filter(f => !isPastEdition(f))
+const pastEditions = festivals.filter(isPastEdition)
+
 const activeFilter = ref('all')
 
 const filters = [
   { key: 'all',      label: 'All' },
   { key: 'live',     label: 'Live' },
   { key: 'upcoming', label: 'Upcoming' },
-  { key: 'ended',    label: 'Past' },
+  { key: 'ended',    label: 'Ended' },
 ]
 
 const sortedFestivals = computed(() => {
   const order = { live: 0, upcoming: 1, ended: 2 }
-  return [...festivals].sort((a, b) => {
+  return [...(isPastView ? pastEditions : latestEditions)].sort((a, b) => {
     const sa = getStatus(a), sb = getStatus(b)
     if (order[sa] !== order[sb]) return order[sa] - order[sb]
     if (sa === 'upcoming') return new Date(a.startDate) - new Date(b.startDate)
@@ -173,12 +204,19 @@ const filtered = computed(() => {
   return sortedFestivals.value.filter(f => getStatus(f) === activeFilter.value)
 })
 
+// Past editions are grouped by year; the hub is a single group without a heading.
+const groups = computed(() => {
+  if (!isPastView) return [{ items: filtered.value }]
+  const years = [...new Set(sortedFestivals.value.map(f => f.year))].sort((a, b) => b - a)
+  return years.map(year => ({ year, items: sortedFestivals.value.filter(f => f.year === year) }))
+})
+
 const FestivalCardLink = resolveComponent('NuxtLink')
 
 const counts = computed(() => ({
-  live:     festivals.filter(f => getStatus(f) === 'live').length,
-  upcoming: festivals.filter(f => getStatus(f) === 'upcoming').length,
-  ended:    festivals.filter(f => getStatus(f) === 'ended').length,
+  live:     latestEditions.filter(f => getStatus(f) === 'live').length,
+  upcoming: latestEditions.filter(f => getStatus(f) === 'upcoming').length,
+  ended:    latestEditions.filter(f => getStatus(f) === 'ended').length,
 }))
 </script>
 
@@ -187,33 +225,20 @@ const counts = computed(() => ({
     <div class="container">
       <div class="page-header">
         <h1 class="page-title">Film Festivals</h1>
-        <p class="page-subtitle">Explore our curated selections from the world's leading film festivals.</p>
+        <p class="page-subtitle">{{ isPastView ? 'Earlier editions of the festivals we cover.' : `Explore our curated selections from the world's leading film festivals.` }}</p>
       </div>
 
       <div class="toolbar">
-        <div class="stats-strip">
-          <div class="stat">
-            <span class="stat__num">{{ festivals.length }}</span>
-            <span class="stat__label">Festivals</span>
-          </div>
-          <div class="stat__divider"></div>
-          <div class="stat">
-            <span class="stat__num">{{ counts.live }}</span>
-            <span class="stat__label stat__label--live"><span class="pulse-dot"></span>Live</span>
-          </div>
-          <div class="stat__divider"></div>
-          <div class="stat">
-            <span class="stat__num">{{ counts.upcoming }}</span>
-            <span class="stat__label">Upcoming</span>
-          </div>
-          <div class="stat__divider"></div>
-          <div class="stat">
-            <span class="stat__num stat__num--muted">{{ counts.ended }}</span>
-            <span class="stat__label">Past</span>
-          </div>
-        </div>
+        <nav class="editions" aria-label="Festival editions">
+          <NuxtLink to="/festival" :class="['edition', !isPastView && 'edition--active']" :aria-current="!isPastView ? 'page' : undefined">
+            Latest editions <span class="filter__count">{{ latestEditions.length }}</span>
+          </NuxtLink>
+          <NuxtLink to="/festival/past-editions" :class="['edition', isPastView && 'edition--active']" :aria-current="isPastView ? 'page' : undefined">
+            Past editions <span class="filter__count">{{ pastEditions.length }}</span>
+          </NuxtLink>
+        </nav>
 
-        <div class="filters" role="tablist">
+        <div v-if="!isPastView" class="filters" role="tablist">
           <button
             v-for="f in filters"
             :key="f.key"
@@ -229,44 +254,51 @@ const counts = computed(() => ({
         </div>
       </div>
 
-      <div v-if="filtered.length" class="festivals-grid">
-        <component
-          :is="f.comingSoon ? 'div' : FestivalCardLink"
-          v-for="f in filtered"
-          :key="f.slug"
-          :to="f.comingSoon ? undefined : `/festival/${f.slug}`"
-          :class="['festival-card', `festival-card--${getStatus(f)}`, f.comingSoon && 'festival-card--disabled']"
-        >
-          <div class="card-image-wrapper">
-            <img :src="f.image" :alt="`${f.name} ${f.year}`" loading="lazy" />
-            <div class="overlay"></div>
+      <template v-if="filtered.length">
+        <section v-for="group in groups" :key="group.year || 'latest'" class="editions-group">
+          <h2 v-if="group.year" class="editions-year">
+            {{ group.year }} <span>{{ group.items.length }} {{ group.items.length === 1 ? 'festival' : 'festivals' }}</span>
+          </h2>
+          <div class="festivals-grid">
+            <component
+              :is="f.comingSoon ? 'div' : FestivalCardLink"
+              v-for="f in group.items"
+              :key="f.slug"
+              :to="f.comingSoon ? undefined : `/festival/${f.slug}`"
+              :class="['festival-card', `festival-card--${getStatus(f)}`, f.comingSoon && 'festival-card--disabled']"
+            >
+              <div class="card-image-wrapper">
+                <img :src="f.image" :alt="`${f.name} ${f.year}`" loading="lazy" />
+                <div class="overlay"></div>
 
-            <div class="card-top">
-              <span class="location">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                {{ f.city }}, {{ f.country }}
-              </span>
-              <span :class="['status-chip', `status-chip--${getStatusMeta(f).status}`]">
-                <span v-if="getStatusMeta(f).status === 'live'" class="pulse-dot pulse-dot--inline"></span>
-                {{ getStatusMeta(f).chipLabel }}
-              </span>
-            </div>
+                <div class="card-top">
+                  <span class="location">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{ f.city }}, {{ f.country }}
+                  </span>
+                  <span :class="['status-chip', `status-chip--${getStatusMeta(f).status}`]">
+                    <span v-if="getStatusMeta(f).status === 'live'" class="pulse-dot pulse-dot--inline"></span>
+                    {{ getStatusMeta(f).chipLabel }}
+                  </span>
+                </div>
 
-            <div class="card-content">
-              <div class="card-content__text">
-                <h2>{{ f.name }} {{ f.year }}</h2>
-                <div class="card-meta">
-                  <span class="festival-dates">{{ f.dateLabel }}</span>
-                  <span :class="['festival-detail', `festival-detail--${getStatusMeta(f).status}`]">{{ getStatusMeta(f).detail }}</span>
+                <div class="card-content">
+                  <div class="card-content__text">
+                    <h2>{{ f.name }} {{ f.year }}</h2>
+                    <div class="card-meta">
+                      <span class="festival-dates">{{ f.dateLabel }}</span>
+                      <span :class="['festival-detail', `festival-detail--${getStatusMeta(f).status}`]">{{ getStatusMeta(f).detail }}</span>
+                    </div>
+                  </div>
+                  <span :class="['explore-btn', f.comingSoon && 'explore-btn--disabled']">
+                    {{ f.comingSoon ? 'Coming Soon' : 'Explore' }}
+                  </span>
                 </div>
               </div>
-              <span :class="['explore-btn', f.comingSoon && 'explore-btn--disabled']">
-                {{ f.comingSoon ? 'Coming Soon' : 'Explore' }}
-              </span>
-            </div>
+            </component>
           </div>
-        </component>
-      </div>
+        </section>
+      </template>
 
       <div v-else class="empty">
         <p>No festivals match this filter.</p>
@@ -299,51 +331,14 @@ const counts = computed(() => ({
     margin-bottom: 2.5rem;
 }
 
-.stats-strip {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1rem 1.6rem;
+.editions {
+    display: inline-flex;
+    gap: 0.3rem;
+    padding: 1.4rem 1.6rem;
     background: rgba(139, 233, 253, 0.04);
     border: 1px solid rgba(139, 233, 253, 0.15);
     border-radius: 14px;
     backdrop-filter: blur(8px);
-}
-
-.stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-    min-width: 54px;
-}
-
-.stat__num {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #8BE9FD;
-    line-height: 1;
-
-    &--muted { color: rgba(255, 255, 255, 0.5); }
-}
-
-.stat__label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.75);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-
-    &--live { color: #8BE9FD; }
-}
-
-.stat__divider {
-    width: 1px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.12);
 }
 
 .filters {
@@ -356,7 +351,8 @@ const counts = computed(() => ({
     backdrop-filter: blur(8px);
 }
 
-.filter {
+.filter,
+.edition {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -392,7 +388,8 @@ const counts = computed(() => ({
     text-align: center;
 }
 
-.filter--active .filter__count { background: rgba(139, 233, 253, 0.22); }
+.filter--active .filter__count,
+.edition--active .filter__count { background: rgba(139, 233, 253, 0.22); }
 
 /* ── Pulse dot (cyan) ──────────────────────────────────────── */
 .pulse-dot {
@@ -414,6 +411,32 @@ const counts = computed(() => ({
     0%   { box-shadow: 0 0 0 0    rgba(139, 233, 253, 0.75); }
     70%  { box-shadow: 0 0 0 10px rgba(139, 233, 253, 0);    }
     100% { box-shadow: 0 0 0 0    rgba(139, 233, 253, 0);    }
+}
+
+/* ── Past editions: one group per year ─────────────────────── */
+.editions-group + .editions-group { margin-top: 3rem; }
+
+.editions-year {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0 0 1.6rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+
+    span {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(139, 233, 253, 0.18);
+    }
 }
 
 /* ── Grid ──────────────────────────────────────────────────── */
@@ -684,15 +707,13 @@ const counts = computed(() => ({
         gap: 1.25rem;
     }
 
-    .stats-strip {
-        justify-content: center;
-        gap: 0.75rem;
-        padding: 0.85rem 1rem;
-    }
+    .editions { padding: 1rem; }
 
-    .stat { min-width: 0; }
-    .stat__num { font-size: 1.5rem; }
-    .stat__label { font-size: 0.74rem; }
+    .edition {
+        flex: 1;
+        justify-content: center;
+        padding: 0.8rem 0.4rem;
+    }
 
     .filters { 
         justify-content: center; 
