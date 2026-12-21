@@ -1805,6 +1805,12 @@ export const SUPPORTED_FESTIVALS = [
     },
     {
         id: 'berlinale',
+        name: 'Berlin International Film Festival (Berlinale) 2027',
+        slug: 'berlinale-2027',
+        logo_path: '/festivals/berlinale/berlinale_film_festival_2027_logo.png'
+    },
+    {
+        id: 'berlinale',
         name: 'Berlinale Film Festival 2026',
         slug: 'berlinale-2026',
         logo_path: '/festivals/berlinale/berlinale_film_festival_2026_logo.png'
