@@ -405,6 +405,7 @@ const CATEGORY_ORDER = [
     'World Cinema Documentary Competition',
     'NEXT',
     'Premieres',
+    'Closing Night Film',
     'Spotlight',
     'Midnight',
     'Episodic',
@@ -413,6 +414,10 @@ const CATEGORY_ORDER = [
     'Special Screenings',
     'Family Matinee',
     'New Frontier',
+    'U.S. Fiction Short Films',
+    'International Fiction Short Films',
+    'Animation Short Films',
+    'Nonfiction Short Films',
 ];
 
 const CATEGORY_LABELS = { OTHER: 'Other' };
