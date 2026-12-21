@@ -48,6 +48,7 @@ export type FestivalStatus = Record<string, { title: string; section: string | n
 const LATER_EDITIONS: Array<[festivalName: string, year: number]> = [
     ['Sundance Film Festival', 2027],
     ['Rotterdam Film Festival', 2027],
+    ['Berlinale Film Festival', 2027],
 ]
 
 export type MediaType = 'movie' | 'tv'

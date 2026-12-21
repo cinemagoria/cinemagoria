@@ -891,7 +891,7 @@ export default {
         { name: 'sundance', film: this.sundanceFilm, component: 'SundanceBadge', link: `/festival/sundance-${this.sundanceFilm?.year || 2026}`, props: { year: this.sundanceFilm?.year || 2026 }, isSimple: true },
         { name: 'slamdance', film: this.slamdanceFilm, component: 'SlamdanceBadge', link: '/festival/slamdance-2026', isSimple: true },
         { name: 'tribeca', film: this.tribecaFilm, component: 'TribecaBadge', link: '/festival/tribeca-2026', isSimple: true },
-        { name: 'berlinale', film: this.berlinaleFilm, component: 'BerlinaleBadge', link: '/festival/berlinale-2026', isSimple: true },
+        { name: 'berlinale', film: this.berlinaleFilm, component: 'BerlinaleBadge', link: `/festival/berlinale-${this.berlinaleFilm?.year || 2026}`, props: { year: this.berlinaleFilm?.year || 2026 }, isSimple: true },
         { name: 'rotterdam', film: this.rotterdamFilm, component: 'RotterdamBadge', link: `/festival/rotterdam-${this.rotterdamFilm?.year || 2026}`, props: { year: this.rotterdamFilm?.year || 2026 }, isSimple: true },
         { name: 'sxsw', film: this.sxswFilm, component: 'SxswBadge', link: '/festival/sxsw-2026', isSimple: true },
         { name: 'romford', film: this.romfordFilm, component: 'RomfordBadge', link: '/festival/romford-2026', isSimple: true },
