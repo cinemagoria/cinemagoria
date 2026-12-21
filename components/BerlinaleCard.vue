@@ -60,7 +60,7 @@
 
       <div class="card__logo-container">
         <img 
-            src="/festivals/berlinale/berlinale_film_festival_2026_logo.png" 
+            :src="`/festivals/berlinale/berlinale_film_festival_${item.festival_year || year}_logo.png`" 
             alt="Berlinale Selection" 
             class="card__berlinale-logo"
       </div>
@@ -91,6 +91,10 @@ export default {
     item: {
       type: Object,
       required: true,
+    },
+    year: {
+      type: Number,
+      default: 2026,
     },
     context: {
       type: String,

@@ -19,6 +19,9 @@ useHead(isPastView ? {
 })
 
 const festivals = [
+  { slug: 'berlinale-2027', name: 'Berlinale',      year: 2027, city: 'Berlín',        country: 'Alemania',
+    startDate: '2027-02-10', endDate: '2027-02-21', dateLabel: '10 – 21 feb 2027',
+    image: '/festivals/berlinale/berlinale_backdrop_2027_es.webp' },
   { slug: 'rotterdam-2027', name: 'Rotterdam',      year: 2027, city: 'Róterdam',      country: 'Países Bajos',
     startDate: '2027-01-28', endDate: '2027-02-07', dateLabel: '28 ene – 7 feb 2027',
     image: '/festivals/rotterdam/rotterdam_backdrop_2027_es.webp' },

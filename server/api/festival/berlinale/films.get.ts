@@ -3,12 +3,13 @@ import { dbExecute } from '~~/server/utils/db'
 
 export default defineEventHandler(async (event) => {
     const query = getQuery(event)
-
+    // One endpoint for every edition; 2026 stays the default so existing callers keep their data.
+    const year = String(query.year) === '2027' ? 2027 : 2026
 
     try {
-        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Berlinale Film Festival' AND festival_year = 2026`
+        let sql = `SELECT * FROM festival_films WHERE festival_name = 'Berlinale Film Festival' AND festival_year = ?`
 
-        const args: any[] = []
+        const args: any[] = [year]
 
         if (query.tmdb_id) {
             sql += ` AND tmdb_id = ?`
@@ -97,6 +98,8 @@ export default defineEventHandler(async (event) => {
                 _debug_tmdb_title: tmdbData.title || tmdbData.original_title
             }
         }).filter((film: any) => {
+            // The cutoff drops stale TMDB matches; Retrospective and Classics titles are old films on purpose.
+            if (['Retrospective', 'Berlinale Classics'].includes(film.section)) return true;
             if (!film.release_date) return true;
             const year = parseInt(film.release_date.split('-')[0]);
             return isNaN(year) || year >= 2025;

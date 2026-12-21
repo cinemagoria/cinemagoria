@@ -1,14 +1,18 @@
 <template>
   <div :class="$style.badge">
     <img 
-      src="/festivals/berlinale/berlinale_film_festival_2026_logo.png"
+      :src="`/festivals/berlinale/berlinale_film_festival_${year}_logo.png`"
       width="250"
       height="150" 
-      alt="Berlinale Film Festival 2026" 
+      :alt="`Berlinale Film Festival ${year}`" 
       :class="$style.logo"
     />
   </div>
 </template>
+
+<script setup>
+defineProps({ year: { type: Number, default: 2026 } });
+</script>
 
 <style lang="scss" module>
 .badge {
