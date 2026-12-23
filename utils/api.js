@@ -1433,7 +1433,7 @@ export async function search(query, page = 1) {
             id: f.slug,
             name: f.name,
             media_type: 'festival',
-            logo_path: f.logo_path,
+            backdrop_path: f.backdrop_path,
             slug: f.slug
         })));
 

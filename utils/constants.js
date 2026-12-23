@@ -1765,181 +1765,211 @@ export const SUPPORTED_FESTIVALS = [
         id: 'mardelplata',
         name: 'Mar del Plata International Film Festival (Festival Internacional de Cine de Mar del Plata · Festival de Mar del Plata) 2026',
         slug: 'mardelplata-2026',
-        logo_path: '/festivals/mardelplata/mardelplata_film_festival_2026_logo.png'
+        logo_path: '/festivals/mardelplata/mardelplata_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/mardelplata/mardelplata_backdrop_2026_en.webp'
     },
     {
         id: 'tallinn',
         name: 'Tallinn Black Nights Film Festival (PÖFF · POFF · Pimedate Ööde Filmifestival) 2026',
         slug: 'tallinn-2026',
-        logo_path: '/festivals/tallinn/tallinn_film_festival_2026_logo.png'
+        logo_path: '/festivals/tallinn/tallinn_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/tallinn/tallinn_backdrop_2026_en.webp'
     },
     {
         id: 'sitges',
         name: 'Sitges Film Festival (Festival Internacional de Cinema Fantàstic de Catalunya) 2026',
         slug: 'sitges-2026',
-        logo_path: '/festivals/sitges/sitges_film_festival_2026_logo.png'
+        logo_path: '/festivals/sitges/sitges_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/sitges/sitges_backdrop_2026_en.webp'
     },
     {
         id: 'bfi',
         name: 'BFI London Film Festival (LFF) 2026',
         slug: 'bfi-2026',
-        logo_path: '/festivals/bfi/bfi_film_festival_2026_logo.png'
+        logo_path: '/festivals/bfi/bfi_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/bfi/bfi_backdrop_2026_en.webp'
     },
     {
         id: 'biff',
         name: 'Busan International Film Festival (BIFF) 2026',
         slug: 'biff-2026',
-        logo_path: '/festivals/biff/biff_film_festival_2026_logo.png'
+        logo_path: '/festivals/biff/biff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/biff/biff_backdrop_2026_en.webp'
     },
     {
         id: 'sundance',
         name: 'Sundance Film Festival 2027 (Sundance, Boulder)',
         slug: 'sundance-2027',
-        logo_path: '/festivals/sundance/sundance_film_festival_2027_logo.png'
+        logo_path: '/festivals/sundance/sundance_film_festival_2027_logo.png',
+        backdrop_path: '/festivals/sundance/sundance_backdrop_2027_en.webp'
     },
     {
         id: 'sundance',
         name: 'Sundance Film Festival 2026',
         slug: 'sundance-2026',
-        logo_path: '/festivals/sundance/sundance_film_festival_2026_logo.png'
+        logo_path: '/festivals/sundance/sundance_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/sundance/sundance_backdrop_2026_eng.webp'
     },
     {
         id: 'berlinale',
         name: 'Berlin International Film Festival (Berlinale) 2027',
         slug: 'berlinale-2027',
-        logo_path: '/festivals/berlinale/berlinale_film_festival_2027_logo.png'
+        logo_path: '/festivals/berlinale/berlinale_film_festival_2027_logo.png',
+        backdrop_path: '/festivals/berlinale/berlinale_backdrop_2027_en.webp'
     },
     {
         id: 'berlinale',
         name: 'Berlinale Film Festival 2026',
         slug: 'berlinale-2026',
-        logo_path: '/festivals/berlinale/berlinale_film_festival_2026_logo.png'
+        logo_path: '/festivals/berlinale/berlinale_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/berlinale/berlinale_backdrop_2026_eng.webp'
     },
     {
         id: 'rotterdam',
         name: 'International Film Festival Rotterdam (IFFR) 2027',
         slug: 'rotterdam-2027',
-        logo_path: '/festivals/rotterdam/rotterdam_film_festival_2027_logo.png'
+        logo_path: '/festivals/rotterdam/rotterdam_film_festival_2027_logo.png',
+        backdrop_path: '/festivals/rotterdam/rotterdam_backdrop_2027_en.webp'
     },
     {
         id: 'rotterdam',
         name: 'International Film Festival Rotterdam (IFFR) 2026',
         slug: 'rotterdam-2026',
-        logo_path: '/festivals/rotterdam/rotterdam_film_festival_2026_logo.png'
+        logo_path: '/festivals/rotterdam/rotterdam_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/rotterdam/rotterdam_backdrop_2026_eng.webp'
     },
     {
         id: 'slamdance',
         name: 'Slamdance Film Festival 2026',
         slug: 'slamdance-2026',
-        logo_path: '/festivals/slamdance/slamdance_film_festival_2026_logo.png'
+        logo_path: '/festivals/slamdance/slamdance_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/slamdance/slamdance_backdrop_2026_eng.webp'
     },
     {
         id: 'sxsw',
         name: 'South by Southwest (SXSW) Film & TV Festival 2026',
         slug: 'sxsw-2026',
-        logo_path: '/festivals/sxsw/sxsw_film_festival_2026_logo.png'
+        logo_path: '/festivals/sxsw/sxsw_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/sxsw/sxsw_backdrop_2026_eng.webp'
     },
     {
         id: 'bafici',
         name: 'BAFICI (Buenos Aires Festival Internacional de Cine Independiente) 2026',
         slug: 'bafici-2026',
-        logo_path: '/festivals/bafici/bafici_film_festival_2026_logo.png'
+        logo_path: '/festivals/bafici/bafici_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/bafici/bafici_backdrop_2026_eng.webp'
     },
     {
         id: 'bifff',
         name: 'Brussels International Fantastic Film Festival (BIFFF) 2026',
         slug: 'bifff-2026',
-        logo_path: '/festivals/bifff/bifff_film_festival_2026_logo.png'
+        logo_path: '/festivals/bifff/bifff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/bifff/bifff_backdrop_2026_eng.webp'
     },
     {
         id: 'cannes',
         name: 'Cannes Film Festival 2026',
         slug: 'cannes-2026',
-        logo_path: '/festivals/cannes/cannes_film_festival_2026_logo.png'
+        logo_path: '/festivals/cannes/cannes_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/cannes/cannes_backdrop_2026_eng.webp'
     },
     {
         id: 'romford',
         name: 'Romford Horror Festival 2026',
         slug: 'romford-2026',
-        logo_path: '/festivals/romford/romford_film_festival_2026_logo.png'
+        logo_path: '/festivals/romford/romford_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/romford/romford_backdrop_2026_eng.webp'
     },
     {
         id: 'tribeca',
         name: 'Tribeca Festival 2026',
         slug: 'tribeca-2026',
-        logo_path: '/festivals/tribeca/tribeca_film_festival_2026_logo.png'
+        logo_path: '/festivals/tribeca/tribeca_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/tribeca/tribeca_backdrop_2026_eng.webp'
     },
     {
         id: 'cuff',
         name: 'Calgary Underground Film Festival 2026',
         slug: 'cuff-2026',
-        logo_path: '/festivals/cuff/cuff_film_festival_2026_logo.png'
+        logo_path: '/festivals/cuff/cuff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/cuff/cuff_backdrop_2026_eng.webp'
     },
     {
         id: 'kviff',
         name: 'Karlovy Vary International Film Festival 2026',
         slug: 'kviff-2026',
-        logo_path: '/festivals/kviff/kviff_film_festival_2026_logo.png'
+        logo_path: '/festivals/kviff/kviff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/kviff/kviff_backdrop_2026_eng.webp'
     },
     {
         id: 'fantasia',
         name: 'Fantasia International Film Festival 2026',
         slug: 'fantasia-2026',
-        logo_path: '/festivals/fantasia/fantasia_film_festival_2026_logo.png'
+        logo_path: '/festivals/fantasia/fantasia_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/fantasia/fantasia_backdrop_2026_en.webp'
     },
     {
         id: 'frightfest',
         name: 'FrightFest 2026',
         slug: 'frightfest-2026',
-        logo_path: '/festivals/frightfest/frightfest_film_festival_2026_logo.png'
+        logo_path: '/festivals/frightfest/frightfest_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/frightfest/frightfest_backdrop_2026_en.webp'
     },
     {
         id: 'venice',
         name: 'Venice Film Festival (La Biennale di Venezia) 2026',
         slug: 'venice-2026',
-        logo_path: '/festivals/venice/venice_film_festival_2026_logo.png'
+        logo_path: '/festivals/venice/venice_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/venice/venice_backdrop_2026_eng.webp'
     },
     {
         id: 'tiff',
         name: 'Toronto International Film Festival 2026',
         slug: 'tiff-2026',
-        logo_path: '/festivals/tiff/tiff_film_festival_2026_logo.png'
+        logo_path: '/festivals/tiff/tiff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/tiff/tiff_backdrop_2026_en.webp'
     },
     {
         id: 'thessaloniki',
         name: 'Thessaloniki International Film Festival (Thessaloniki Film Festival · TIFF Thessaloniki · Φεστιβάλ Κινηματογράφου Θεσσαλονίκης · Festival de Cine de Tesalónica) 2026',
         slug: 'thessaloniki-2026',
-        logo_path: '/festivals/thessaloniki/thessaloniki_film_festival_2026_logo.png'
+        logo_path: '/festivals/thessaloniki/thessaloniki_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/thessaloniki/thessaloniki_backdrop_2026_en.webp'
     },
     {
         id: 'cairo',
         name: 'Cairo International Film Festival (CIFF · Cairo Film Festival · مهرجان القاهرة السينمائي الدولي · Festival Internacional de Cine de El Cairo) 2026',
         slug: 'cairo-2026',
-        logo_path: '/festivals/cairo/cairo_film_festival_2026_logo.png'
+        logo_path: '/festivals/cairo/cairo_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/cairo/cairo_backdrop_2026_en.webp'
     },
     {
         id: 'bars',
         name: 'Buenos Aires Rojo Sangre (BARS · Rojo Sangre · Festival Internacional de Cine de Terror, Fantástico y Bizarro · Buenos Aires Rojo Sangre Film Festival) 2026',
         slug: 'bars-2026',
-        logo_path: '/festivals/bars/bars_film_festival_2026_logo.png'
+        logo_path: '/festivals/bars/bars_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/bars/bars_backdrop_2026_en.webp'
     },
     {
         id: 'jaff',
         name: 'Jogja-NETPAC Asian Film Festival (JAFF · JAFF21 · Jogja NETPAC Asian Film Festival · Jogja-NETPAC · Yogyakarta Asian Film Festival · Jogja Asian Film Festival) 2026',
         slug: 'jaff-2026',
-        logo_path: '/festivals/jaff/jaff_film_festival_2026_logo.png'
+        logo_path: '/festivals/jaff/jaff_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/jaff/jaff_backdrop_2026_en.webp'
     },
     {
         id: 'locarno',
         name: 'Locarno Film Festival 2026 Festival del film Locarno Pardo',
         slug: 'locarno-2026',
-        logo_path: '/festivals/locarno/locarno_film_festival_2026_logo.png'
+        logo_path: '/festivals/locarno/locarno_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/locarno/locarno_backdrop_2026_en.webp'
     },
     {
         id: 'bifan',
         name: 'BIFAN 2026 Bucheon International Fantastic Film Festival',
         slug: 'bifan-2026',
-        logo_path: '/festivals/bifan/bifan_film_festival_2026_logo.png'
+        logo_path: '/festivals/bifan/bifan_film_festival_2026_logo.png',
+        backdrop_path: '/festivals/bifan/bifan_backdrop_2026_en.webp'
     }
 ];
 

@@ -145,3 +145,24 @@
     width: 12.5%;
   }
 }
+
+// Landscape cards: twice the width of a poster.
+.listing__items .card--festival {
+  width: 100%;
+
+  @media (min-width: $breakpoint-xsmall) {
+    width: 50%;
+  }
+
+  @media (min-width: $breakpoint-medium) {
+    width: 33.3333333%;
+  }
+
+  @media (min-width: 1500px) {
+    width: 25%;
+  }
+
+  @media (min-width: 2500px) {
+    width: 20%;
+  }
+}
