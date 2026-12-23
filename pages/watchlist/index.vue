@@ -344,6 +344,10 @@
                 </div>
               </div>
 
+              <ViewingProgress v-if="currentRatingItem?.details?.typeForDb === 'movie'" ref="progress" :user-email="userEmail" :details="currentRatingItem.details" />
+
+              <WatchedOn v-if="selectedRating > 0" v-model="watchedOn" />
+
               <div class="review-section">
                 <textarea
                   v-model="userReview"
@@ -562,6 +566,8 @@
 <script>
 
 import UserNav from '@/components/global/UserNav';
+import WatchedOn from '~/components/global/WatchedOn.vue';
+import ViewingProgress from '~/components/global/ViewingProgress.vue';
 import { resolveItemPoster } from '@/utils/api';
 
 
@@ -588,6 +594,8 @@ async function getUserName(userEmail) {
 export default {
   components: {
     UserNav,
+    WatchedOn,
+    ViewingProgress,
     Loader: () => import('@/components/Loader'),
   },
 
@@ -660,6 +668,7 @@ export default {
       ratingModalVisible: false,
       currentRatingItem: null,
       userReview: '',
+      watchedOn: undefined,
       selectedRating: 0,
       hoverRating: 0,
       ratingDescriptions: [
@@ -1293,6 +1302,7 @@ export default {
     
     openRatingModal(item) {
       this.currentRatingItem = item;
+      this.watchedOn = item.details.watchedOn;
       
       if (item.details.userRatingForDb && item.details.userRatingForDb !== '-') {
         this.selectedRating = parseInt(item.details.userRatingForDb);
@@ -1312,6 +1322,7 @@ export default {
       this.selectedRating = 0;
       this.hoverRating = 0;
       this.userReview = '';
+      this.watchedOn = undefined;
     },
 
     setRating(rating) {
@@ -1356,7 +1367,8 @@ export default {
             },
             body: JSON.stringify({
               rating: this.selectedRating,
-              review: this.userReview.trim()
+              review: this.userReview.trim(),
+              watched_on: this.watchedOn
             })
           }
         );
@@ -1367,6 +1379,8 @@ export default {
 
         item.details.userRatingForDb = this.selectedRating.toString();
         item.details.userReview = this.userReview.trim();
+        item.details.watchedOn = this.watchedOn;
+        await this.$refs.progress?.save(this.selectedRating > 0);
 
         this.closeRatingModal();
         await this.checkData();
@@ -1402,6 +1416,7 @@ export default {
 
         item.details.userRatingForDb = '-';
         item.details.userReview = '';
+        item.details.watchedOn = null;
 
         this.closeRatingModal();
         await this.checkData();
