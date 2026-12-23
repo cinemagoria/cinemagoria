@@ -27,21 +27,3 @@ export function stripRelatedFooter(body) {
   }
   return body
 }
-
-export function extractRelatedSlugs(body) {
-  if (!body) return []
-  let section = ''
-  const mdIdx = findMdFooterStartIdx(body)
-  if (mdIdx >= 0) {
-    section = body.substring(mdIdx)
-  } else {
-    const htmlM = body.match(RELATED_BLOCK_RE)
-    if (htmlM && htmlM.index !== undefined) section = body.substring(htmlM.index)
-  }
-  if (!section) return []
-  const slugs = []
-  const linkRx = /(?:href="|\]\()https?:\/\/(?:es\.)?cinemagoria\.com\/news\/([^")\s]+)/g
-  let m
-  while ((m = linkRx.exec(section)) !== null) slugs.push(m[1])
-  return [...new Set(slugs)]
-}
