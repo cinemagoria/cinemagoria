@@ -550,6 +550,7 @@
 <script>
 import Loader from '~/components/Loader.vue';
 import WatchedOn from '~/components/global/WatchedOn.vue';
+import { listTime } from '~/utils/listTime';
 import { apiImgUrl, resolveItemPoster, getMovieRuntime } from '~/utils/api';
 
 export default {
@@ -714,8 +715,8 @@ export default {
         },
         sortOptions() {
            return [
-             { value: 'latest-added', label: 'Recién agregados' },
-             { value: 'earliest-added', label: 'Primeros agregados' },
+             { value: 'latest-added', label: 'Más recientes' },
+             { value: 'earliest-added', label: 'Menos recientes' },
              { value: 'newer-releases', label: 'Estrenos recientes' },
              { value: 'older-releases', label: 'Estrenos antiguos' },
              { value: 'imdb-high', label: 'Mejor calificados (IMDB/TMDB)' },
@@ -840,8 +841,8 @@ export default {
            arr.sort((a, b) => {
                const x = a.details, y = b.details;
                switch (mode) {
-                   case 'latest-added': return y.addedTime - x.addedTime;
-                   case 'earliest-added': return x.addedTime - y.addedTime;
+                   case 'latest-added': return y.listTime - x.listTime;
+                   case 'earliest-added': return x.listTime - y.listTime;
                    case 'newer-releases': return y.yearSort - x.yearSort;
                    case 'older-releases': return x.yearSort - y.yearSort;
                    case 'imdb-high': return byScore(x.weightedRating, y.weightedRating, 1);
@@ -1071,7 +1072,8 @@ export default {
             d.ratingNum = ratingNum;
             d.weightedRating = weightedRating;
             d.runtimeNum = d.runtime || 0;
-            d.addedTime = d.added_at ? new Date(d.added_at).getTime() : 0;
+            // Rating and watch dates are the viewer's, so they only order their own lists.
+            d.listTime = this.isOwner ? listTime(d.ratedAt || d.added_at, d.watchedOn) : listTime(d.added_at);
             d.yearSort = d.yearEndForDb || d.yearStartForDb || 9999;
         },
 
@@ -1128,6 +1130,7 @@ export default {
                      userRatingForDb: raw.viewer_rating ? raw.viewer_rating.toString() : '-',
                      userReview: raw.viewer_review || '',
                      watchedOn: raw.viewer_watched_on,
+                     ratedAt: raw.viewer_rating ? raw.viewer_rated_at : null,
                      added_at: raw.added_at,
                      runtime: raw.runtime || 0
                  };
@@ -1694,6 +1697,8 @@ export default {
             item.details.userRatingForDb = this.selectedRating.toString();
             item.details.userReview = this.userReview.trim();
             item.details.watchedOn = this.watchedOn;
+            item.details.ratedAt = new Date().toISOString();
+            this._computeNumericKeys(item.details);
 
             if (item.details.typeForDb === 'movie') await this.saveItemProgress(item);
 
@@ -1728,6 +1733,8 @@ export default {
             item.details.userRatingForDb = '-';
             item.details.userReview = '';
             item.details.watchedOn = null;
+            item.details.ratedAt = null;
+            this._computeNumericKeys(item.details);
 
             this.closeRatingModal();
             this.$bus.$emit('lists-updated');
