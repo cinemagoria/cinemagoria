@@ -74,7 +74,6 @@
     "pinia": "^3.0.4",
     "sass": "^1.104.1",
     "smoothscroll-polyfill": "^0.4.4",
-    "striptags": "^3.2.0",
     "swiper": "^12.2.0",
     "tiny-cookie": "^2.5.1",
     "vite": "~8.3.7",

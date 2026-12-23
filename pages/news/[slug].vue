@@ -395,14 +395,6 @@
                 :article-title="article.title_es"
               />
 
-              <!-- Carrusel de artículos relacionados (se arma a partir del footer markdown que el CMS inyecta en body_es) -->
-              <RelatedArticlesCarousel
-                v-if="relatedSlugs.length"
-                :slugs="relatedSlugs"
-                locale="es"
-                heading="Artículos Relacionados"
-              />
-
               <!-- Mobile-only sources (sidebar hidden on mobile) -->
               <div v-if="parsedSources.length" class="mobile-sources">
                 <h3 class="mobile-sources-title">Fuentes</h3>
@@ -441,13 +433,12 @@
 
 <script setup>
 import UserNav from '@/components/global/UserNav';
-import RelatedArticlesCarousel from '@/components/global/RelatedArticlesCarousel';
 import ArticleAIDisclosure from '@/components/global/ArticleAIDisclosure';
 import ArticleShareModal from '@/components/global/ArticleShareModal';
 import HalloweenSpecialPill from '@/components/global/HalloweenSpecialPill';
 import MarkdownIt from 'markdown-it'
 import { apiImgUrl, getCustomEnrichment } from '@/utils/api'
-import { stripRelatedFooter, extractRelatedSlugs } from '@/utils/relatedFooter'
+import { stripRelatedFooter } from '@/utils/relatedFooter'
 import { categoryLabelES } from '@/utils/categoryLabels'
 import { SPOILER_MARKER, isInHouseReview, isHalloweenSpecial } from '@/utils/inHouseReview'
 
@@ -604,10 +595,6 @@ const parsedSources = computed(() => {
     }
     return { url: src.url || src.link || '#', name: src.name || src.source || extractSourceName(src.url || '') }
   })
-})
-
-const relatedSlugs = computed(() => {
-  return extractRelatedSlugs(article.value?.body_es || '')
 })
 
 const renderedBody = computed(() => {
