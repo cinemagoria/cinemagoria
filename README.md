@@ -22,7 +22,7 @@ The platform aggregates metadata, ratings, reviews, festival coverage, awards hi
 
 - **Aggregation over exclusivity** — no in-house catalog; data comes from trusted third-party sources.
 - **Festival-first discovery** — every covered festival has its own hub with lineup, schedule and winners.
-- **Editorial curation** — N.O.I.R. and first-party news and reviews sit alongside the algorithmic feeds.
+- **Editorial curation** — N.O.I.R. sits alongside the algorithmic feeds.
 - **Open access** — festivals, the release calendar and the N.O.I.R. archive need no account; accounts are free.
 
 ## Features
@@ -32,10 +32,9 @@ The platform aggregates metadata, ratings, reviews, festival coverage, awards hi
 | **Festival hubs** | Lineups grouped by official section, searchable schedules in the reader's timezone, and winners archived as each ceremony closes. |
 | **N.O.I.R.** | The platform's editorial selection: featured in the homepage marquee, then kept in a public archive, with a dated ledger of every featured title. |
 | **Release calendar** | Every tracked release by month or week, each date tied to its country and release format. |
-| **Search** | Unified search across films, series, people, news, festivals and production companies, with query parsing, typo detection and IMDb / TMDB ID lookup. |
+| **Search** | Unified search across films, series, people, festivals and production companies, with query parsing, typo detection and IMDb / TMDB ID lookup. |
 | **Movie & TV pages** | IMDb-first ratings, Rotten Tomatoes, Trakt reviews, soundtracks, awards, full crew, trailers and streaming availability. |
 | **Awards** | The major ceremonies and every covered festival, browsable by title and by person. |
-| **News & reviews** | First-party articles and reviews alongside trusted outlets, with topics, related titles and an RSS feed. |
 | **Lists & watchlist** | Unlimited public or private lists, personal ratings, and viewing progress by minute for films and by episode for series. |
 | **Follows & notifications** | Follow people, series, production companies and streaming services, and get notified of new releases and episodes. |
 
@@ -60,12 +59,11 @@ The platform aggregates metadata, ratings, reviews, festival coverage, awards hi
 - **Installable** as a web app from the browser.
 - **Languages** — English and Spanish.
 - **Seasonal programmes** alongside the regular catalog.
-- **News sources** — every item is labeled with its source; AI-assisted articles include a disclosure and a form to report errors.
 - **Privacy** — granular cookie consent, private profiles and self-service account deletion.
 
 ## Architecture
 
-- **Precomputed data** — workers prepare news, festival, awards and spotlight data ahead of time; pages read results instead of computing them.
+- **Precomputed data** — workers prepare festival, awards and spotlight data ahead of time; pages read results instead of computing them.
 - **Edge caching** — home, movie and TV routes are served from the CDN.
 - **Render budget** — the homepage renders within a time limit and the browser fills in anything that arrives late.
 - **Query timeouts and profiling** — every database query has a timeout and is profiled by shape.

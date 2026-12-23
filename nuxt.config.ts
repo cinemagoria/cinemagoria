@@ -22,7 +22,6 @@ export default defineNuxtConfig({
     '/sitemap-persons.xml': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
     '/api/hero': { headers: { 'cache-control': 'public, max-age=1800, s-maxage=1800' } },
     '/api/spotlight/**': { headers: { 'cache-control': 'public, max-age=1800, s-maxage=1800' } },
-    '/api/news': { headers: { 'cache-control': 'public, max-age=300, s-maxage=300' } },
     '/api/imdb-rating/**': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
     // Award archives move a couple of times a year — cache them as long as ratings.
     '/api/awards/**': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
@@ -136,7 +135,6 @@ export default defineNuxtConfig({
       assistantBackendUrl: process.env.ASSISTANT_BACKEND_URL || "https://cinemagoria-assistant-746175915741.us-east1.run.app/api",
       mdblistApi: process.env.MDBLIST_API,
       rapidApiKey: process.env.RAPIDAPI_KEY,
-      newsAggregatorUrl: process.env.NEWS_AGGREGATOR_URL || "https://cinemagoria-rss-aggregator-746175915741.us-east1.run.app/news",
     }
   },
 

@@ -33,7 +33,7 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { useSearchStore } from '~/stores/search';
-import { search, searchNews } from '~/utils/api';
+import { search } from '~/utils/api';
 import SearchResults from '~/components/search/SearchResults.vue';
 
 const route = useRoute();
@@ -61,24 +61,17 @@ const { data: searchData, pending, refresh } = useAsyncData(`search-${route.quer
   if (!route.query.q) return null;
 
   try {
-    const [data, newsData] = await Promise.all([
-      search(route.query.q, 1),
-      searchNews(route.query.q)
-    ]);
+    const data = await search(route.query.q, 1);
 
     if (!data.total_results) {
       return {
         results: [],
         page: 1,
         total_pages: 0,
-        total_results: 0,
-        news: newsData.results || []
+        total_results: 0
       };
     }
-    return {
-      ...data,
-      news: newsData.results || []
-    };
+    return data;
   } catch (e) {
     console.error('Search failed:', e);
     return null;
