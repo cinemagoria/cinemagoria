@@ -256,7 +256,7 @@ const sections = [
   },
   {
     id: 'editorial',
-    title: 'News & Editorial',
+    title: 'Editorial',
     items: [
       {
         q: 'Is the editorial system AI-generated?',

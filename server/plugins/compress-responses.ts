@@ -7,8 +7,7 @@
  * vs ~96 KB compressed. Outbound data was most of the September bill.
  *
  * Plain objects/arrays are serialized here the same way h3 would do it after this
- * hook (/api/news alone is ~650 KB of JSON). Streams, web Responses and other
- * bodies are left alone.
+ * hook. Streams, web Responses and other bodies are left alone.
  */
 import { promisify } from 'node:util'
 import { brotliCompress, constants, gzip } from 'node:zlib'
