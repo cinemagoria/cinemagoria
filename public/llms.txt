@@ -11,12 +11,10 @@ Cinemagoria was founded in 2023 by software engineer Iván Luna. The site is ava
 - [Awards](https://cinemagoria.com/awards): award ceremony archives
 - [Release calendar](https://cinemagoria.com/calendar): film and episode releases by territory and release type
 - [Streaming services](https://cinemagoria.com/streaming-services): what is available on each platform
-- [News](https://cinemagoria.com/news): film and TV news from Cinemagoria and trusted outlets
 - [FAQ](https://cinemagoria.com/faq): how the platform works
 
 ## About
 
 - [Founder: Iván Luna](https://ivanluna.dev/projects/post-cinemagoria)
 - [Source code](https://github.com/cinemagoria/cinemagoria)
-- [RSS feed](https://cinemagoria.com/feed)
 - [Contact](mailto:hello@cinemagoria.com)

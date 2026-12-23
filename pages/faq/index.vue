@@ -203,7 +203,7 @@ const sections = [
     items: [
       {
         q: 'Is an account required?',
-        a: `<p>Most discovery is open. An account enables watchlists, ratings, follows, notifications, custom lists, saved articles, episode progress tracking and full N.O.I.R. participation.</p>`
+        a: `<p>Most discovery is open. An account enables watchlists, ratings, follows, notifications, custom lists, episode progress tracking and full N.O.I.R. participation.</p>`
       },
       {
         q: 'Are profiles public? Can lists be private or cloned?',

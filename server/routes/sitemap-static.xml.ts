@@ -11,7 +11,6 @@ export default defineEventHandler(async (event) => {
     { loc: '/movie', priority: '0.9', changefreq: 'daily' },
     { loc: '/tv', priority: '0.9', changefreq: 'daily' },
     { loc: '/awards', priority: '0.7', changefreq: 'weekly' },
-    { loc: '/news', priority: '0.8', changefreq: 'daily' },
     { loc: '/noir', priority: '0.8', changefreq: 'weekly' },
     { loc: '/festival', priority: '0.8', changefreq: 'weekly' },
     { loc: '/festival/past-editions', priority: '0.5', changefreq: 'monthly' },

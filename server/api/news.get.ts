@@ -66,11 +66,11 @@ export default defineEventHandler(async (event) => {
     const lang = rawLang.substring(0, 2).toLowerCase()
     const source = query.source ? String(query.source) : null
 
-    // Require >=2 chars: a single-char `LIKE '%a%'` matches almost everything and
-    // forces a full-table scan with no usable index — the shape that hung for 60s
-    // and 504'd. Short/empty terms fall back to the normal recent-news listing.
+    // Search only: the news hub is gone, so there is no full listing. Require
+    // >=2 chars because a single-char LIKE scans the whole table.
     const rawSearch = query.q ? String(query.q).trim() : null
     const searchQuery = rawSearch && rawSearch.length >= 2 ? rawSearch : null
+    if (!searchQuery) return { status: 'ok', total_items: 0, results: [] }
     const topic = query.topic ? String(query.topic).trim() : null
 
     const wantsFirstParty = !!topic || !source || source === FIRST_PARTY_SOURCE

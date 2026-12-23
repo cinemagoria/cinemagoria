@@ -12,7 +12,7 @@
         <p class="heroDates">
           <span><strong>Effective:</strong> March 27, 2024</span>
           <span class="heroDot">&middot;</span>
-          <span><strong>Last updated:</strong> November 29, 2026</span>
+          <span><strong>Last updated:</strong> December 23, 2026</span>
         </p>
       </div>
     </header>
@@ -114,14 +114,13 @@ const sections = [
   {
     id: 'community-articles',
     title: '8. Community-Gated Articles',
-    body: `<p><strong>Effective July 1, 2026:</strong> select editorial pieces published on or after this date may be marked as community-gated. Such articles remain fully present in the public RSS feed in terms of title, description, editorial category, cover image, and topic metadata; however, the complete body text is delivered only to readers signed into a free account on the platform. The feed item explicitly invites the reader to sign in or create a free account in order to read the complete article. <strong>The platform does not charge any subscription or fee, does not require any credit or debit card, and remains open source and free for all readers.</strong> All articles published before July 1, 2026, and any article not bearing this mark, remain fully public both on the web and in RSS.</p>`,
+    body: `<p><strong>Effective July 1, 2026:</strong> select editorial pieces published on or after this date may be marked as community-gated. The title, description, editorial category, cover image, and topics of such articles remain public; however, the complete body text is delivered only to readers signed into a free account on the platform. The article page invites the reader to sign in or create a free account in order to read the complete article. <strong>The platform does not charge any subscription or fee, does not require any credit or debit card, and remains open source and free for all readers.</strong> All articles published before July 1, 2026, and any article not bearing this mark, remain fully public on the web.</p>`,
   },
   {
     id: 'news-schedule',
-    title: '9. News Publishing Schedule 2026–2027',
-    body: `<p>Coverage in the News section continues through <strong>November 29, 2026</strong>. From <strong>November 30, 2026 through January 20, 2027</strong>, no new editorial articles will be published and no new third-party news items will be added. Coverage is expected to resume on January 21, 2027, with the opening of the Sundance Film Festival.</p>
-<p>This schedule applies to the News section only. The news archive, festival pages, awards, lists, notifications and accounts remain available under the usual conditions. Festival pages for editions that run past November 29, 2026, such as the Jogja-NETPAC Asian Film Festival (through December 5, 2026), continue to receive programme and awards updates. Catalog data may continue to update automatically. Requests sent as indicated in <strong>Section 12</strong> may take longer to receive a response.</p>
-<p>These dates may change. News publishing carries no commitment as to frequency or continuity: the section may be modified, suspended or discontinued at any time.</p>`,
+    title: '9. Discontinuation of the News Section',
+    body: `<p>The News section was <strong>discontinued on December 23, 2026</strong>. No new editorial articles are published and no new third-party news items are added, and the news listing, the RSS feed and the saved articles list are no longer available.</p>
+<p>Editorial articles already published by Cinemagoria remain accessible through their direct link. Festival pages, awards, lists, notifications and accounts remain available under the usual conditions.</p>`,
   },
   {
     id: 'general',

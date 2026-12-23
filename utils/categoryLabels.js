@@ -1,6 +1,6 @@
 // English display labels for the editorial taxonomy. The DB value (lowercase
-// token) is the canonical key used by URLs (?category=), the chip filter, the
-// article sidebar and card badges. Fifteen primaries answer what a piece is;
+// token) is the canonical key used by the article sidebar
+// and card badges. Fifteen primaries answer what a piece is;
 // six tags describe its context or the work, and are never a primary.
 export const CATEGORY_LABELS = {
     review:      'Reviews',
