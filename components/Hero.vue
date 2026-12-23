@@ -481,6 +481,8 @@
           </div>
         </div>
 
+        <WatchedOn v-if="selectedRating > 0" v-model="watchedOn" />
+
         <div :class="$style.rateReview">
           <textarea
             v-model="userReview"
@@ -507,6 +509,7 @@ import { name, stars, yearStart, yearEnd, cert, backdrop, poster, trailer, id, g
 import { mapItemToDbPayload } from '~/utils/itemMapper';
 import { textMatches } from '~/utils/textFilter';
 import ListSearch from '~/components/global/ListSearch.vue';
+import WatchedOn from '~/components/global/WatchedOn.vue';
 import { FIRST_PARTY_SOURCE } from '~/utils/newsSources';
 import Filters from '~/mixins/Filters';
 import Modal from '~/components/Modal';
@@ -653,6 +656,7 @@ function mapFestivalsToFields(festivals, itemId, itemName) {
 export default {
   components: {
     ListSearch,
+    WatchedOn,
     Modal,
     Loader,
     SundanceBadge,
@@ -754,6 +758,7 @@ export default {
       hoverRating: 0,
       activeTab: 'rating',
       userReview: '',
+      watchedOn: undefined,
 
       nameForDb: null,
       starsForDb: null,
@@ -1348,6 +1353,7 @@ export default {
         this.hasUserRating = false;
         this.selectedRating = 0;
         this.userReview = '';
+        this.watchedOn = undefined;
         this.progressPercentage = 0;
         this.trackedEpisodesCount = 0;
         this.trackedSeasonData = [];
@@ -1366,6 +1372,7 @@ export default {
                 hasUserRating: this.hasUserRating,
                 selectedRating: this.selectedRating,
                 userReview: this.userReview,
+                watchedOn: this.watchedOn,
                 progressPercentage: this.progressPercentage,
                 trackedEpisodesCount: this.trackedEpisodesCount,
                 trackedSeasonData: this.trackedSeasonData,
@@ -1783,6 +1790,7 @@ export default {
         this.hasUserRating = false;
         this.selectedRating = 0;
         this.userReview = '';
+        this.watchedOn = null;
 
         this.closeRatingModal();
         this.$bus.$emit('rated-items-updated');
@@ -1812,6 +1820,7 @@ export default {
                  const details = itemWrapper[key].details;
                  this.userRatingForDb = details.userRatingForDb || '-';
                  this.userReview = details.userReview || '';
+                 this.watchedOn = details.watchedOn;
                  this.hasUserRating = this.userRatingForDb !== '-';
                  this.selectedRating = this.hasUserRating ? parseInt(this.userRatingForDb) : 0;
                  found = true;
@@ -1824,6 +1833,7 @@ export default {
            this.hasUserRating = false;
            this.selectedRating = 0;
            this.userReview = '';
+           this.watchedOn = null;
         }
       } catch (e) {
         console.error('Error loading rating from ratings endpoint:', e);
@@ -1917,6 +1927,7 @@ export default {
             body: JSON.stringify({ 
               rating, 
               review,
+              watched_on: this.watchedOn,
               item: mapItemToDbPayload(this.heroItem)
             })
           }

@@ -351,6 +351,8 @@
           </div>
         </div>
 
+        <WatchedOn v-if="selectedRating > 0" v-model="watchedOn" />
+
         <div class="review-section">
           <textarea v-model="userReview"
             :placeholder="selectedRating > 0 ? 'Añadí una reseña opcional…' : 'Seleccioná una calificación'"
@@ -547,11 +549,13 @@
 
 <script>
 import Loader from '~/components/Loader.vue';
+import WatchedOn from '~/components/global/WatchedOn.vue';
 import { apiImgUrl, resolveItemPoster, getMovieRuntime } from '~/utils/api';
 
 export default {
     components: {
-        Loader
+        Loader,
+        WatchedOn
     },
 
     setup() {
@@ -639,6 +643,7 @@ export default {
             selectedRating: 0,
             hoverRating: 0,
             userReview: '',
+            watchedOn: undefined,
             watchedMinutes: 0,
             progressPercentageRaw: 0,
             ratingRuntimeFallback: 0,
@@ -1122,6 +1127,7 @@ export default {
                      rating_source: raw.imdb_rating ? 'imdb' : 'tmdb',
                      userRatingForDb: raw.viewer_rating ? raw.viewer_rating.toString() : '-',
                      userReview: raw.viewer_review || '',
+                     watchedOn: raw.viewer_watched_on,
                      added_at: raw.added_at,
                      runtime: raw.runtime || 0
                  };
@@ -1541,6 +1547,7 @@ export default {
             this.currentRatingItem = item;
             this.selectedRating = item.details.userRatingForDb && item.details.userRatingForDb !== '-' ? parseInt(item.details.userRatingForDb) : 0;
             this.userReview = item.details.userReview || '';
+            this.watchedOn = item.details.watchedOn;
             this.watchedMinutes = 0;
             this.progressPercentageRaw = 0;
             this.ratingRuntimeFallback = 0;
@@ -1557,6 +1564,7 @@ export default {
             this.selectedRating = 0;
             this.hoverRating = 0;
             this.userReview = '';
+            this.watchedOn = undefined;
             this.watchedMinutes = 0;
             this.progressPercentageRaw = 0;
             this.ratingRuntimeFallback = 0;
@@ -1658,7 +1666,8 @@ export default {
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     rating: this.selectedRating,
-                    review: this.userReview.trim()
+                    review: this.userReview.trim(),
+                    watched_on: this.watchedOn
                   })
                 }
               );
@@ -1684,6 +1693,7 @@ export default {
 
             item.details.userRatingForDb = this.selectedRating.toString();
             item.details.userReview = this.userReview.trim();
+            item.details.watchedOn = this.watchedOn;
 
             if (item.details.typeForDb === 'movie') await this.saveItemProgress(item);
 
@@ -1717,6 +1727,7 @@ export default {
 
             item.details.userRatingForDb = '-';
             item.details.userReview = '';
+            item.details.watchedOn = null;
 
             this.closeRatingModal();
             this.$bus.$emit('lists-updated');
