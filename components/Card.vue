@@ -1,5 +1,5 @@
 <template>
-  <div class="card">
+  <div class="card" :class="{ 'card--festival': media === 'festival' }">
     <nuxt-link
       class="card__link"
       :to="getRouteLink()">
@@ -18,7 +18,7 @@
           ref="posterImage"
           :src="poster"
           loading="lazy"
-          :class="{ 'card__img--logo': media === 'production' || media === 'streaming', 'card__img--festival': media === 'festival' }"
+          :class="{ 'card__img--logo': media === 'production' || media === 'streaming' }"
           :alt="name"
           :style="{ opacity: isLoading ? 0 : 1, transition: 'opacity 0.5s ease' }"
           @load="onImageLoaded"
@@ -36,10 +36,10 @@
 
           <div v-if="media === 'streaming'" class="card__badge">Plataforma de Streaming</div>
           <div v-if="media === 'production'" class="card__badge">Productora</div>
-          <div v-if="media === 'festival'" class="card__badge">Festival</div>
       </div>
 
-      <div :class="knownFor ? 'card__person-meta' : null">
+      <!-- Festival backdrops already carry the name, year and dates. -->
+      <div v-if="media !== 'festival'" :class="knownFor ? 'card__person-meta' : null">
         <h2
           class="card__name"
           :class="{ 'card__name--rounded': !year && !hasRating && !knownFor }">
@@ -214,9 +214,7 @@ export default {
       return !isNaN(va) && va > 0;
     },
     poster () {
-      if (this.media === 'festival' && this.item.logo_path) {
-          return this.item.logo_path;
-      }
+      if (this.media === 'festival') return this.item.backdrop_path;
       if (this.poster_path) return this.poster_path;
       if (this.item.profile_path) {
         return `${apiImgUrl}/w500${this.item.profile_path}`;
@@ -302,13 +300,24 @@ export default {
   height: 100%;
 }
 
-.card__img--festival {
-  object-fit: contain !important;
-  padding: 20px;
-  background-color: #fff;
-  filter: invert(1);
-  width: 100%;
-  height: 100%;
+.card--festival .card__img {
+  padding-top: 0;
+  height: auto;
+  aspect-ratio: 1392 / 768;
+  border: 1px solid rgba(139, 233, 253, 0.2);
+  border-radius: 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card--festival .card__link:focus-visible .card__img {
+  border-color: #8BE9FD;
+}
+
+@media (hover: hover) {
+  .card--festival .card__link:hover .card__img {
+    border-color: #8BE9FD;
+    box-shadow: 0 0 16px rgba(139, 233, 253, 0.25);
+  }
 }
 
 .card-loader {
