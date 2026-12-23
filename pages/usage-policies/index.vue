@@ -12,7 +12,7 @@
         <p class="heroDates">
           <span><strong>Vigencia desde:</strong> 27 de marzo de 2024</span>
           <span class="heroDot">&middot;</span>
-          <span><strong>Última actualización:</strong> 29 de noviembre de 2026</span>
+          <span><strong>Última actualización:</strong> 23 de diciembre de 2026</span>
         </p>
       </div>
     </header>
@@ -114,14 +114,13 @@ const sections = [
   {
     id: 'community-articles',
     title: '8. Artículos Exclusivos para la Comunidad',
-    body: `<p><strong>Vigente desde el 1 de julio de 2026:</strong> algunas piezas editoriales publicadas a partir de esa fecha pueden marcarse como exclusivas para la comunidad. Estos artículos siguen presentes íntegramente en el feed RSS público en cuanto a título, descripción, categoría editorial, imagen de portada y metadatos de temas; sin embargo, el cuerpo completo del artículo solo se entrega a quienes hayan iniciado sesión con una cuenta gratuita en la plataforma. El ítem del feed invita explícitamente al lector a iniciar sesión o crear una cuenta gratuita para leer el artículo completo. <strong>La plataforma no cobra ninguna suscripción ni tarifa, no exige tarjeta de crédito ni de débito, y se mantiene como un servicio de código abierto y gratuito para todos los lectores.</strong> Todos los artículos publicados antes del 1 de julio de 2026, así como cualquier artículo que no lleve esta marca, permanecen completamente públicos tanto en la web como en el RSS.</p>`,
+    body: `<p><strong>Vigente desde el 1 de julio de 2026:</strong> algunas piezas editoriales publicadas a partir de esa fecha pueden marcarse como exclusivas para la comunidad. El título, la descripción, la categoría editorial, la imagen de portada y los temas de estos artículos siguen siendo públicos; sin embargo, el cuerpo completo del artículo solo se entrega a quienes hayan iniciado sesión con una cuenta gratuita en la plataforma. La página del artículo invita al lector a iniciar sesión o crear una cuenta gratuita para leer el artículo completo. <strong>La plataforma no cobra ninguna suscripción ni tarifa, no exige tarjeta de crédito ni de débito, y se mantiene como un servicio de código abierto y gratuito para todos los lectores.</strong> Todos los artículos publicados antes del 1 de julio de 2026, así como cualquier artículo que no lleve esta marca, permanecen completamente públicos en la web.</p>`,
   },
   {
     id: 'news-schedule',
-    title: '9. Calendario de Publicación de Noticias 2026-2027',
-    body: `<p>La cobertura de la sección de Noticias continúa hasta el <strong>29 de noviembre de 2026</strong>. Del <strong>30 de noviembre de 2026 al 20 de enero de 2027</strong> no se publicarán nuevas notas editoriales ni se incorporarán noticias de terceros. Está previsto retomar la cobertura el 21 de enero de 2027, con el inicio del Festival de Sundance.</p>
-<p>Este calendario alcanza únicamente a la sección de Noticias. El archivo de notas, las páginas de festivales, los premios, las listas, las notificaciones y las cuentas siguen disponibles en las condiciones habituales. Las páginas de los festivales cuyas ediciones se extienden más allá del 29 de noviembre de 2026, como el Festival de Cine Asiático Jogja-NETPAC (hasta el 5 de diciembre de 2026), siguen recibiendo actualizaciones de programación y premios. Los datos del catálogo pueden seguir actualizándose de forma automática. Las consultas enviadas según lo indicado en la <strong>Sección 12</strong> pueden demorar más en recibir respuesta.</p>
-<p>Estas fechas pueden cambiar. La publicación de noticias no implica un compromiso de frecuencia ni de continuidad: la sección puede modificarse, suspenderse o discontinuarse en cualquier momento.</p>`,
+    title: '9. Discontinuación de la Sección de Noticias',
+    body: `<p>La sección de Noticias quedó <strong>discontinuada el 23 de diciembre de 2026</strong>. Ya no se publican notas editoriales ni se incorporan noticias de terceros, y dejaron de estar disponibles el listado de noticias, el feed RSS y la lista de artículos guardados.</p>
+<p>Las notas editoriales ya publicadas por Cinemagoria siguen accesibles desde su enlace directo. Las páginas de festivales, los premios, las listas, las notificaciones y las cuentas siguen disponibles en las condiciones habituales.</p>`,
   },
   {
     id: 'general',

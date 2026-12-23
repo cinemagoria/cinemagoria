@@ -31,9 +31,9 @@
             </svg>
             <h3 class="not-found-title">Art&iacute;culo no encontrado</h3>
             <p class="not-found-text">Este art&iacute;culo no existe o ha sido eliminado.</p>
-            <NuxtLink to="/news" class="back-btn">
+            <NuxtLink to="/" class="back-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              Volver a Noticias
+              Volver al inicio
             </NuxtLink>
           </div>
         </div>
@@ -47,23 +47,11 @@
         <img :src="article.image_url" :alt="article.title_es" class="hero-img" loading="eager" />
         <div class="hero-overlay"></div>
         <HalloweenSpecialPill v-if="isHalloween" class="hero-seasonal" />
-        <NuxtLink to="/news" class="hero-back-btn">
+        <NuxtLink to="/" class="hero-back-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Noticias
+          Inicio
         </NuxtLink>
         <div class="hero-actions">
-          <ClientOnly>
-            <button
-              v-if="userEmail"
-              class="hero-save-btn"
-              :class="{ 'is-saved': isArticleSaved }"
-              @click="toggleSave"
-              :title="isArticleSaved ? 'Eliminar de guardados' : 'Guardar artículo'"
-            >
-              <svg v-if="!isArticleSaved" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" x2="12" y1="7" y2="13"/><line x1="15" x2="9" y1="10" y2="10"/></svg>
-              <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="is-saved-icon"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/></svg>
-            </button>
-          </ClientOnly>
           <button
             class="hero-share-btn"
             @click="openShareModal"
@@ -97,7 +85,7 @@
                 <div v-if="article.topics?.length" class="sidebar-meta-item">
                   <span class="sidebar-meta-label">Temas</span>
                   <div class="sidebar-tags">
-                    <NuxtLink v-for="topic in article.topics" :key="topic" :to="{ path: '/news', query: { topic, from: `/news/${route.params.slug}` } }" class="sidebar-tag sidebar-tag--clickable">{{ topic }}</NuxtLink>
+                    <span v-for="topic in article.topics" :key="topic" class="sidebar-tag">{{ topic }}</span>
                   </div>
                 </div>
               </div>
@@ -105,17 +93,15 @@
               <!-- Editorial taxonomy — primary (highlighted) + secondaries. -->
               <h3 v-if="article.editorial_category" class="sidebar-title" style="margin-top: 20px;">Categorías</h3>
               <div v-if="article.editorial_category" class="sidebar-tags sidebar-tags--categories">
-                <NuxtLink
-                  :to="{ path: '/news', query: { category: article.editorial_category } }"
+                <span
                   class="sidebar-tag sidebar-tag--category sidebar-tag--primary"
                   :class="{ 'sidebar-tag--review': isReview }"
-                >{{ categoryLabelES(article.editorial_category) }}</NuxtLink>
-                <NuxtLink
+                >{{ categoryLabelES(article.editorial_category) }}</span>
+                <span
                   v-for="sec in (article.secondary_categories || [])"
                   :key="sec"
-                  :to="{ path: '/news', query: { category: sec } }"
                   class="sidebar-tag sidebar-tag--category"
-                >{{ categoryLabelES(sec) }}</NuxtLink>
+                >{{ categoryLabelES(sec) }}</span>
               </div>
 
               <h3 v-if="parsedSources.length" class="sidebar-title" style="margin-top: 20px;">Fuentes</h3>
@@ -156,23 +142,11 @@
             <div class="article-card">
               <header class="article-header">
                 <div class="mobile-header-row">
-                  <NuxtLink to="/news" class="mobile-back-btn">
+                  <NuxtLink to="/" class="mobile-back-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    Noticias
+                    Inicio
                   </NuxtLink>
                   <div class="mobile-actions">
-                    <ClientOnly>
-                      <button
-                        v-if="userEmail"
-                        class="mobile-save-btn"
-                        :class="{ 'is-saved': isArticleSaved }"
-                        @click="toggleSave"
-                        :title="isArticleSaved ? 'Eliminar de guardados' : 'Guardar artículo'"
-                      >
-                        <svg v-if="!isArticleSaved" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" x2="12" y1="7" y2="13"/><line x1="15" x2="9" y1="10" y2="10"/></svg>
-                        <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="is-saved-icon"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/></svg>
-                      </button>
-                    </ClientOnly>
                     <button
                       class="mobile-share-btn"
                       @click="openShareModal"
@@ -241,7 +215,7 @@
                 <p class="article-lead">{{ article.description_es }}</p>
 
                 <div v-if="article.topics?.length" class="article-tags">
-                  <NuxtLink v-for="topic in article.topics" :key="topic" :to="{ path: '/news', query: { topic, from: `/news/${route.params.slug}` } }" class="tag tag--clickable">{{ topic }}</NuxtLink>
+                  <span v-for="topic in article.topics" :key="topic" class="tag">{{ topic }}</span>
                 </div>
 
                 <!-- Related TMDB entities -->
@@ -480,11 +454,7 @@ import { SPOILER_MARKER, isInHouseReview, isHalloweenSpecial } from '@/utils/inH
 const md = new MarkdownIt({ breaks: true, html: true })
 const route = useRoute()
 const config = useRuntimeConfig()
-const { $bus } = useNuxtApp()
 const isMounted = ref(false)
-const isArticleSaved = ref(false)
-const savedLink = ref(null)
-const userEmail = ref(null)
 // Logged-in derived from access_token (UX gate only — see middleware/auth.global.ts).
 // Default false so SSR renders the gate for gated articles (anonymous is the
 // common case pre-July-1). Logged-in readers get a brief gate flash before the
@@ -507,16 +477,12 @@ watch(() => route.params.slug, () => {
 })
 
 const handleAuthChange = () => {
-  const email = localStorage.getItem('email')?.replace(/['"]+/g, '')
-  userEmail.value = email || null
   isLoggedIn.value = !!localStorage.getItem('access_token')
-  checkSavedStatus()
 }
 
-onMounted(async () => {
+onMounted(() => {
   isMounted.value = true
   handleAuthChange()
-  await checkSavedStatus()
 
   if (typeof window !== 'undefined') {
     window.addEventListener('auth-changed', handleAuthChange)
@@ -528,80 +494,6 @@ onUnmounted(() => {
     window.removeEventListener('auth-changed', handleAuthChange)
   }
 })
-
-async function checkSavedStatus() {
-  const email = localStorage.getItem('email')?.replace(/['"]+/g, '')
-  if (email) {
-    try {
-      const res = await fetch(`${config.public.tursoBackendUrl}/news/saved/${email}`)
-      const data = await res.json()
-      if (data.success && data.articles) {
-        const match = data.articles.find(a => a.link === `/news/${route.params.slug}` || a.link?.includes(route.params.slug))
-        if (match) {
-          isArticleSaved.value = true
-          savedLink.value = match.link
-        } else {
-          isArticleSaved.value = false
-          savedLink.value = null
-        }
-      }
-    } catch (e) {
-      console.error('Error checking saved status:', e)
-    }
-  } else {
-    isArticleSaved.value = false
-    savedLink.value = null
-  }
-}
-
-async function toggleSave() {
-  const email = localStorage.getItem('email')?.replace(/['"]+/g, '')
-  if (!email) {
-    $bus.$emit('show-auth-modal')
-    return
-  }
-
-  const link = `/news/${route.params.slug}`
-  const wasSaved = isArticleSaved.value
-  isArticleSaved.value = !wasSaved
-
-  try {
-    const url = `${config.public.tursoBackendUrl}/news/saved`
-    const method = wasSaved ? 'DELETE' : 'POST'
-
-    let body
-    if (wasSaved) {
-      body = { userEmail: email, link: savedLink.value || link }
-    } else {
-      body = {
-        userEmail: email,
-        article: {
-          title: article.value?.title_es || '',
-          link: link,
-          image: article.value?.image_url || '',
-          source: 'Cinemagoria',
-          published_at: article.value?.published_at,
-        }
-      }
-    }
-
-    const response = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-    if (!response.ok) throw new Error('Failed to update')
-
-    if (wasSaved) {
-      savedLink.value = null
-    } else {
-      savedLink.value = link
-    }
-  } catch (e) {
-    console.error('Error toggling save:', e)
-    isArticleSaved.value = wasSaved
-  }
-}
 
 const { data, pending, error } = await useAsyncData(`article-es-${route.params.slug}`, () =>
   $fetch(`/api/article/${route.params.slug}`)
@@ -971,7 +863,6 @@ useHead(() => {
   align-items: center;
 }
 
-.hero-save-btn,
 .hero-share-btn {
   display: flex;
   align-items: center;
@@ -989,27 +880,11 @@ useHead(() => {
   padding: 0;
 }
 
-.hero-save-btn:hover,
 .hero-share-btn:hover {
   background: #ffffff;
   border-color: #ffffff;
   color: #000;
   transform: scale(1.08);
-}
-
-.hero-save-btn.is-saved {
-  background: #8BE9FD;
-  border-color: #8BE9FD;
-  color: #000;
-}
-
-.hero-save-btn.is-saved:hover {
-  background: #a5eefe;
-  transform: scale(1.08);
-}
-
-.hero-save-btn .is-saved-icon {
-  stroke: #000;
 }
 
 .hero-back-btn:hover {
@@ -1051,9 +926,6 @@ useHead(() => {
 .sidebar-meta-id { font-size: 12px; color: #5c6770; font-variant-numeric: tabular-nums; letter-spacing: 0.3px; }
 .sidebar-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .sidebar-tag { font-size: 12px; color: #80868b; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 10px; }
-.sidebar-tag--clickable { text-decoration: none; cursor: pointer; transition: all 0.2s ease; }
-.sidebar-tag--clickable:hover { color: #8BE9FD; background: rgba(139, 233, 253, 0.1); border-color: rgba(139, 233, 253, 0.3); }
-
 /* Editorial taxonomy chips: primary gets the cyan accent, secondaries match
    the Topics neutral style so the visual hierarchy mirrors the data model
    (one primary + up to 2 secondaries). */
@@ -1399,8 +1271,6 @@ useHead(() => {
 .article-lead { font-size: 18px; line-height: 1.7; color: #ACAFB5; margin: 0 0 var(--page-header-space-bottom); font-weight: 400; }
 .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .tag { font-size: 13px; font-weight: 600; color: #80868b; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 5px 14px; border-radius: 20px; }
-.tag--clickable { text-decoration: none; cursor: pointer; transition: all 0.2s ease; }
-.tag--clickable:hover { color: #8BE9FD; background: rgba(139, 233, 253, 0.1); border-color: rgba(139, 233, 253, 0.3); transform: translateY(-1px); }
 .article-divider { margin: 32px 0; height: 1px; background: linear-gradient(90deg, rgba(139,233,253,0.4), transparent 80%); }
 
 .article-trailer {
@@ -1531,10 +1401,6 @@ useHead(() => {
   display: none;
 }
 
-.mobile-save-btn {
-  display: none;
-}
-
 .mobile-share-btn {
   display: none;
 }
@@ -1651,7 +1517,6 @@ useHead(() => {
     gap: 8px;
     align-items: center;
   }
-  .mobile-save-btn,
   .mobile-share-btn {
     display: flex;
     align-items: center;
@@ -1667,10 +1532,7 @@ useHead(() => {
     padding: 0;
     margin-bottom: 0;
   }
-  .mobile-save-btn:hover,
   .mobile-share-btn:hover { background: rgba(139, 233, 253, 0.2); border-color: #8BE9FD; }
-  .mobile-save-btn.is-saved { background: #8BE9FD; border-color: #8BE9FD; color: #000; }
-  .mobile-save-btn .is-saved-icon { stroke: #000; }
   .sidebar-card { position: static; display: flex; flex-wrap: wrap; gap: 12px; padding: 15px; }
   .sidebar-title { width: 100%; margin-top: 8px !important; }
   .sidebar-meta-list { flex-direction: row; flex-wrap: wrap; gap: 16px; }

@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
                          trailer_youtube_id, trailer_provider, trailer_vimeo_hash, carousel_assets, related_tmdb_ids,
                          requires_auth, editorial_category, secondary_categories_json
                   FROM cinemagoria_articles
-                  WHERE slug = ? AND is_visible = 1
+                  WHERE slug = ? AND is_visible = 1 AND is_cinemagoria = 1
                   LIMIT 1`,
             args: [slug]
         })

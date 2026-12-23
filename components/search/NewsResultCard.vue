@@ -43,11 +43,6 @@ export default {
     }
   },
   computed: {
-    // These cards used to point at /news?source=…&highlight=<id>, which only
-    // resolves while the item is still inside the news index's first fetch
-    // window. Anything older dropped the reader on an unfiltered list with no
-    // sign of what they clicked — and paid for a 200-row query to get there.
-    // Link straight to the destination instead.
     isExternal() {
       const href = String(this.item?.href || '');
       if (!href) return false;
@@ -59,9 +54,7 @@ export default {
       const href = this.item?.href;
       if (href) return href;
       if (this.item?.slug) return `/news/${this.item.slug}`;
-      // No direct destination on the row: fall back to the old highlight link
-      // so the card is never a dead click.
-      return { path: '/news', query: { source: this.item?.source?.name, highlight: this.item?.id } };
+      return '/';
     },
     // Display badge: prefer the editorial category for internal articles
     // (replaces the brand-redundant "CINEMAGORIA" label), fall back to the

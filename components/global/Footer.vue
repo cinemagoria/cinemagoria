@@ -15,9 +15,6 @@
             <a href="mailto:hello@cinemagoria.com" :class="$style.socialBtn" aria-label="Correo" title="Correo">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>
             </a>
-            <a href="/feed" target="_blank" rel="noopener" :class="$style.socialBtn" aria-label="Feed RSS" title="Feed RSS">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg>
-            </a>
           </div>
         </div>
 
@@ -28,7 +25,6 @@
               <li><nuxt-link to="/movie">Películas</nuxt-link></li>
               <li><nuxt-link to="/tv">Series</nuxt-link></li>
               <li><nuxt-link to="/festival">Festivales</nuxt-link></li>
-              <li><nuxt-link to="/news">Noticias</nuxt-link></li>
             </ul>
           </div>
 

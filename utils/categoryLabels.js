@@ -1,11 +1,8 @@
 // Spanish display labels for the editorial taxonomy. The DB value (English,
-// lowercase) is the canonical key — used by the news index chip filter, the
-// article sidebar Categories block, and the badge on news cards
-// (NewsCarousel, NewsResultCard). The RSS feed resolves the same map inside
-// server/utils/rss-feed.ts when lang === 'es'.
+// lowercase) is the canonical key, used by the article sidebar Categories
+// block and the badge on news search cards (NewsResultCard).
 //
-// The DB value stays English so URLs (`?category=festival`), filter logic, and
-// the EN feed continue to work unchanged. Only the visible string changes.
+// The DB value stays English. Only the visible string changes.
 // Some buckets are compound (one token, several editorial angles).
 
 export const CATEGORY_LABELS_ES = {

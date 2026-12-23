@@ -15,9 +15,5 @@ export default defineEventHandler(async (event) => {
     <loc>${baseUrl}/sitemap-static.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-news.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
 </sitemapindex>`
 })

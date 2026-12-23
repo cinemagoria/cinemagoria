@@ -203,7 +203,7 @@ const sections = [
     items: [
       {
         q: '¿Hace falta una cuenta?',
-        a: `<p>La mayor parte del descubrimiento no requiere una cuenta. Sin embargo, una cuenta habilita watchlists, calificaciones, seguimiento de repartos, equipos, proyectos, notificaciones, listas personalizadas, artículos guardados, seguimiento de episodios y participación plena en N.O.I.R.</p>`
+        a: `<p>La mayor parte del descubrimiento no requiere una cuenta. Sin embargo, una cuenta habilita watchlists, calificaciones, seguimiento de repartos, equipos, proyectos, notificaciones, listas personalizadas, seguimiento de episodios y participación plena en N.O.I.R.</p>`
       },
       {
         q: '¿Los perfiles son públicos? ¿Las listas pueden ser privadas o clonadas?',

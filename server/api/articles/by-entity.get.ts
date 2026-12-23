@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
                          image_url, published_at, requires_auth,
                          ${entityKey} AS entity_key
                   FROM cinemagoria_articles
-                  WHERE is_visible = 1
+                  WHERE is_visible = 1 AND is_cinemagoria = 1
                     AND (datetime(published_at) IS NULL OR datetime(published_at) <= datetime('now'))
                     AND ${entityKey} IN (${placeholders})
                   ORDER BY datetime(published_at) DESC`,

@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
         const sql = `SELECT id, slug, title_en, title_es, description_en, description_es,
                             image_url, published_at, topics_json
                      FROM cinemagoria_articles
-                     WHERE is_visible = 1
+                     WHERE is_visible = 1 AND is_cinemagoria = 1
                        AND slug IN (${placeholders})
                        AND (datetime(published_at) IS NULL OR datetime(published_at) <= datetime('now'))`
 
