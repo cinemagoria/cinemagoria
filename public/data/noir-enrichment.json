@@ -2578,7 +2578,7 @@
   {
     "tmdb_id": 1516534,
     "media_type": "movie",
-    "trailer_key": "eRseUF5uzss",
+    "trailer_key": "iWIevXOTvB4",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1781042282/cinemagoria/backdrops/noir_1516534.webp",
     "poster_path": "/gNsss9lWMEvPShHN96xgTTxoGrq.jpg",
     "force_enrichment": false
@@ -6076,7 +6076,7 @@
     "media_type": "tv",
     "trailer_key": null,
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1794436280/cinemagoria/backdrops/noir_289730.webp",
-    "poster_path": null,
+    "poster_path": "/yZe9nsvXEoJj5sS4Fg2fVmgPiHW.jpg",
     "force_enrichment": false
   },
   {
