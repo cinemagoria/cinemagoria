@@ -164,7 +164,7 @@
     "media_type": "movie",
     "trailer_key": "5knKQTEddik",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1791867341/cinemagoria/backdrops/noir_1297467.webp",
-    "poster_path": "/po4sBLwLy5gFmJaVWumsOf3KU5a.jpg",
+    "poster_path": "/i3kvS445sWWIhuxgXywPuUcsoP0.jpg",
     "force_enrichment": true
   },
   {
@@ -420,7 +420,7 @@
     "media_type": "movie",
     "trailer_key": "UdUztX9eiAo",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1774466215/cinemagoria/backdrops/noir_1596306_v2.webp",
-    "poster_path": "/a5YGraLDDgg6kTB5MxBzzrWjyWc.jpg",
+    "poster_path": "/53qhPaSqW2FsRW0yBJxUDurjlHg.jpg",
     "force_enrichment": false
   },
   {
@@ -2826,7 +2826,7 @@
   {
     "tmdb_id": 1480672,
     "media_type": "movie",
-    "trailer_key": null,
+    "trailer_key": "SmTFQexauwI",
     "backdrop_path": "/focIzK3CnbgAe6SmpQxH0Gj68Nn.jpg",
     "poster_path": "/9f6C9iUTpPOiRm00wJgigTPXd6.jpg",
     "force_enrichment": false
@@ -4492,7 +4492,7 @@
     "media_type": "movie",
     "trailer_key": "IEx8D1Wb__U",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1788760100/cinemagoria/backdrops/noir_1765072.webp",
-    "poster_path": "/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+    "poster_path": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
     "force_enrichment": true
   },
   {
@@ -5668,7 +5668,7 @@
     "media_type": "movie",
     "trailer_key": "2iIBYPng3uI",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1793457197/cinemagoria/backdrops/noir_1125822.webp",
-    "poster_path": "/cddpSVPenJfpZBKuQhVCmiCa4uD.jpg",
+    "poster_path": "/yrsfJekfTqxUP9ibxh87BrmaTVg.jpg",
     "force_enrichment": true
   },
   {
@@ -6156,7 +6156,7 @@
     "media_type": "tv",
     "trailer_key": "46AEtqYlMlc",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1794481222/cinemagoria/backdrops/noir_243214.webp",
-    "poster_path": "/6MutvhkYmlBgvW5Vss2PBXwH32f.jpg",
+    "poster_path": "/yf6KHfWpTtLQAvPDXl49iTvAduT.jpg",
     "force_enrichment": true
   },
   {
@@ -6316,7 +6316,7 @@
     "media_type": "movie",
     "trailer_key": "gNHr2-JjKRM",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1795141729/cinemagoria/backdrops/noir_458896.webp",
-    "poster_path": "/riRTpweWJjbeTjxHxnwFUBRQUp7.jpg",
+    "poster_path": "/b6CN8AAjev9ud7z9DXCKk0ipAsm.jpg",
     "force_enrichment": true
   },
   {
@@ -6618,8 +6618,8 @@
   {
     "tmdb_id": 1375187,
     "media_type": "movie",
-    "trailer_key": "vn4Oqpvv3yA",
-    "backdrop_path": "/j49AVrJnCfocBO8NNQO0lP4WhwN.jpg",
+    "trailer_key": "8cELuQavSWk",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798492628/cinemagoria/backdrops/noir_1375187.webp",
     "poster_path": "/gvvxUWbXtivRiEUyk8V57Mktrwl.jpg",
     "force_enrichment": true
   },
@@ -6933,6 +6933,30 @@
     "trailer_key": "ASXDqENMnOA",
     "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798045372/cinemagoria/backdrops/noir_1525810.webp",
     "poster_path": "/zTZ3gcwVl1vM5sEj866ucu6XwPX.jpg",
+    "force_enrichment": false
+  },
+  {
+    "tmdb_id": 1735284,
+    "media_type": "movie",
+    "trailer_key": "g6BFYnFW-ok",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798492345/cinemagoria/backdrops/noir_1735284.webp",
+    "poster_path": "/dAM0IyckLbzXL8EyIK6bhxBgfRG.jpg",
+    "force_enrichment": true
+  },
+  {
+    "tmdb_id": 1796353,
+    "media_type": "movie",
+    "trailer_key": "BhhrDc7WJLM",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798493162/cinemagoria/backdrops/noir_1796353.webp",
+    "poster_path": "/AhZgFI3ei0OG5Hp1feGZWpAvda6.jpg",
+    "force_enrichment": false
+  },
+  {
+    "tmdb_id": 1599181,
+    "media_type": "movie",
+    "trailer_key": "9fEpUHdhUwM",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798493258/cinemagoria/backdrops/noir_1599181.webp",
+    "poster_path": "/AngfVgLk5EngnbuFpISjvFJkYBz.jpg",
     "force_enrichment": false
   }
 ]

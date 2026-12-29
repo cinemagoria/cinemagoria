@@ -80,14 +80,6 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 701244,
-    "media_type": "movie",
-    "trailer_key": "XR0zx5NUu-I",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1796179501/cinemagoria/backdrops/hero_701244.webp",
-    "poster_path": "/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg",
-    "force_enrichment": true
-  },
-  {
     "tmdb_id": 458896,
     "media_type": "movie",
     "trailer_key": "gNHr2-JjKRM",
@@ -128,14 +120,6 @@
     "force_enrichment": false
   },
   {
-    "tmdb_id": 1321428,
-    "media_type": "movie",
-    "trailer_key": null,
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1797612898/cinemagoria/backdrops/hero_1321428.webp",
-    "poster_path": "/1Q4jZAsKtHYaxmdyfmuIVArqD3O.jpg",
-    "force_enrichment": false
-  },
-  {
     "tmdb_id": 1360385,
     "media_type": "movie",
     "trailer_key": null,
@@ -152,27 +136,19 @@
     "force_enrichment": true
   },
   {
-    "tmdb_id": 1090869,
+    "tmdb_id": 1735284,
     "media_type": "movie",
-    "trailer_key": "xzusELQ8lJU",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798043311/cinemagoria/backdrops/hero_1090869.webp",
-    "poster_path": "/aRtIVdlgVNtvcqFUnuhR3V1RQ7o.jpg",
+    "trailer_key": "g6BFYnFW-ok",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798492344/cinemagoria/backdrops/hero_1735284.webp",
+    "poster_path": "/dAM0IyckLbzXL8EyIK6bhxBgfRG.jpg",
     "force_enrichment": true
   },
   {
-    "tmdb_id": 343620,
-    "media_type": "tv",
-    "trailer_key": "QPWz4rb6bgI",
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798047582/cinemagoria/backdrops/hero_343620.webp",
-    "poster_path": "/fgkDlXs1zP935Tg5KVknX6fXLwB.jpg",
-    "force_enrichment": true
-  },
-  {
-    "tmdb_id": 1380088,
+    "tmdb_id": 1375187,
     "media_type": "movie",
-    "trailer_key": null,
-    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798219335/cinemagoria/backdrops/hero_1380088.webp",
-    "poster_path": "/l7FaV1ruYhWggBN4xUEiKjMJtDq.jpg",
-    "force_enrichment": false
+    "trailer_key": "8cELuQavSWk",
+    "backdrop_path": "https://res.cloudinary.com/dbcpmaeww/image/upload/v1798492627/cinemagoria/backdrops/hero_1375187.webp",
+    "poster_path": "/gvvxUWbXtivRiEUyk8V57Mktrwl.jpg",
+    "force_enrichment": true
   }
 ]
