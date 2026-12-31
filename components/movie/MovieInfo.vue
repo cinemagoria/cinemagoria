@@ -974,7 +974,6 @@ export default {
 
 .info {
   position: relative;
-  // Light mode drops the backdrop-filter that kept this panel's z-indexes below the hero's "Save to" menu.
   isolation: isolate;
   background: rgba(3, 4, 6, 0.6);
   background-image:

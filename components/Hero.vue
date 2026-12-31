@@ -4311,7 +4311,6 @@ export default {
   border: 1px solid rgba(139, 233, 253, 0.3);
   background: rgba(3, 4, 6, 0.85);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 30px rgba(0,0,0,0.5),
               inset 0 0 18px rgba(139, 233, 253, 0.05);
   border-radius: 14px;
