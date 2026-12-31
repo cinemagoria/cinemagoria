@@ -26,6 +26,7 @@
             @error="handleImageError">
           <img
             v-else
+            ref="posterImage"
             src="/placeholders/image_not_found_yet_es.webp"
             alt="Imagen no encontrada"
             style="width: 100%; height: 100%; object-fit: cover;"
@@ -973,6 +974,8 @@ export default {
 
 .info {
   position: relative;
+  // Light mode drops the backdrop-filter that kept this panel's z-indexes below the hero's "Save to" menu.
+  isolation: isolate;
   background: rgba(3, 4, 6, 0.6);
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 30%),
