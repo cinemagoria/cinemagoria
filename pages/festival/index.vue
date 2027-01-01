@@ -96,10 +96,10 @@ const festivals = [
     image: '/festivals/sxsw/sxsw_backdrop_2026_eng.webp' },
   { slug: 'slamdance-2026', name: 'Slamdance',      year: 2026, city: 'Park City',  country: 'USA',
     startDate: '2026-02-19', endDate: '2026-02-25', dateLabel: 'Feb 19 – 25, 2026',
-    image: '/festivals/slamdance/slamdance_backdrop_2026_eng.webp' },
+    image: '/festivals/slamdance/slamdance_backdrop_2026_eng.webp', discontinued: true },
   { slug: 'romford-2026',   name: 'Romford Horror', year: 2026, city: 'Romford',    country: 'UK',
     startDate: '2026-02-19', endDate: '2026-02-22', dateLabel: 'Feb 19 – 22, 2026',
-    image: '/festivals/romford/romford_backdrop_2026_eng.webp' },
+    image: '/festivals/romford/romford_backdrop_2026_eng.webp', discontinued: true },
   { slug: 'berlinale-2026', name: 'Berlinale',      year: 2026, city: 'Berlin',     country: 'Germany',
     startDate: '2026-02-12', endDate: '2026-02-22', dateLabel: 'Feb 12 – 22, 2026',
     image: '/festivals/berlinale/berlinale_backdrop_2026_eng.webp' },
@@ -169,11 +169,13 @@ const getStatusMeta = (f) => {
 }
 
 // Once it ends, an edition leaves the hub when a newer one of the same festival is listed (same slug
-// before the year), or 14 months after it ended: by then the next one went uncovered.
+// before the year), when we no longer cover the festival (discontinued), or 14 months after it ended:
+// by then the next one went uncovered.
 const PAST_AFTER_MONTHS = 14
 const festivalKey = (f) => f.slug.replace(/-\d{4}$/, '')
 const isPastEdition = (f) => {
   if (getStatus(f) !== 'ended') return false
+  if (f.discontinued) return true
   if (festivals.some(o => festivalKey(o) === festivalKey(f) && o.year > f.year)) return true
   const limit = new Date(f.endDate)
   limit.setMonth(limit.getMonth() + PAST_AFTER_MONTHS)
