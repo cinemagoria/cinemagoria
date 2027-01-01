@@ -9,7 +9,8 @@ name: Backfill Spanish descriptions
 # has a daily ceiling, past which every attempt fails the same way.
 on:
   schedule:
-    - cron: '47 6 * * *' # after the model refresh, so it uses a fresh snapshot
+    # Right after the free allowance renews (00:00 UTC), before the site's readers spend it.
+    - cron: '27 0 * * *' # after the model refresh, so it uses a fresh snapshot
   workflow_dispatch:
     inputs:
       limit:

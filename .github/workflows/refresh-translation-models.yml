@@ -5,7 +5,8 @@ name: Refresh translation models
 # nothing is committed back, the work is entirely in the database.
 on:
   schedule:
-    - cron: '23 5 * * *' # off-the-hour, to miss the top-of-hour scheduling crush
+    # OpenRouter renews the free allowance at 00:00 UTC and the site's readers spend it during the day.
+    - cron: '7 0 * * *' # off-the-hour, to miss the top-of-hour scheduling crush
   workflow_dispatch:
 
 permissions:
