@@ -1,5 +1,6 @@
 import {
     TRANSLATE_SYSTEM_PROMPT,
+    callFreeModel,
     fetchFreeCatalogue,
     getDb,
     hashText,
@@ -37,7 +38,10 @@ const MODEL_TIMEOUT_MS = 8000
 // one only once the first has already taken longer than usual turns the tail
 // into a race, and on the common path — a median well under a second — the
 // second call is never made at all.
-const HEDGE_AFTER_MS = 1200
+//
+// Every extra call comes out of 50 a day, so the wait sits above what a healthy
+// model takes (1 to 3 s with the current catalogue) rather than at its median.
+const HEDGE_AFTER_MS = 3000
 
 type Source = { content_en: unknown; content_es: unknown }
 
@@ -104,47 +108,33 @@ async function callModel(
     apiKey: string,
     model: string,
     messages: any[],
-    maxTokens?: number,
-    signal?: AbortSignal,
-    db?: any,
+    maxTokens: number,
+    signal: AbortSignal,
+    db: any,
+    accepts: (out: string) => boolean = Boolean,
 ) {
     const started = Date.now()
     const note = (usable: boolean, reason: string | null) => {
         // A cancelled loser of the race proves nothing about the model.
-        if (db && !signal?.aborted) recordOutcome(db, model, usable, Date.now() - started, reason)
+        if (!signal.aborted) recordOutcome(db, model, usable, Date.now() - started, reason)
     }
 
-    let res: any
+    let out: string
     try {
-        res = await $fetch<any>('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://es.cinemagoria.com',
-            'X-Title': 'Cinemagoria ES',
-        },
-            body: { model, temperature: 0.3, ...(maxTokens ? { max_tokens: maxTokens } : {}), messages },
-            timeout: MODEL_TIMEOUT_MS,
-            signal,
-        })
+        out = await callFreeModel(
+            apiKey, model, messages, maxTokens,
+            AbortSignal.any([signal, AbortSignal.timeout(MODEL_TIMEOUT_MS)]),
+        )
     } catch (error: any) {
-        // A refusal for lack of allowance says nothing about the model itself,
-        // so it must not be written down as one.
-        if (!isQuotaError(error)) note(false, String(error?.message ?? 'request failed').slice(0, 200))
+        // A 429 is about the moment, not about the model, so it is not written
+        // down as a failure of this one.
+        if (error?.status !== 429) note(false, String(error?.message ?? 'request failed').slice(0, 200))
         throw error
     }
 
-    const out = String(res?.choices?.[0]?.message?.content ?? '').trim()
-    note(Boolean(out), out ? null : 'empty response')
+    const ok = accepts(out)
+    note(ok, ok ? null : out ? 'not a translation' : 'empty response')
     return out
-}
-
-/** OpenRouter reports the shared free-tier ceiling as a 429 on every model. */
-function isQuotaError(error: any): boolean {
-    const status = error?.status ?? error?.statusCode ?? error?.response?.status
-    if (status === 429) return true
-    return /\b429\b|too many requests/i.test(String(error?.message ?? ''))
 }
 
 /**
@@ -198,11 +188,10 @@ async function race<T>(
         pending.delete(settled.id)
 
         if (settled.error) {
-            // A 429 here is the account's daily allowance for free models, not
-            // this model's own limit: every other one will answer the same way.
-            // Asking them anyway spends what little allowance is left and
-            // delays the English fallback the reader is about to get.
-            if (isQuotaError(settled.error)) {
+            // Only the account's own ceiling stops the race: every other model
+            // would refuse the same way, and asking them just delays the English
+            // fallback. A busy provider is not that, and the next model is tried.
+            if (settled.error.accountQuota) {
                 console.warn('translate: the free allowance is exhausted; not trying further models')
                 abortAll()
                 return null
@@ -270,7 +259,7 @@ export default defineEventHandler(async (event) => {
         (model, signal) => callModel(apiKey, model, [
             { role: 'system', content: TRANSLATE_SYSTEM_PROMPT },
             { role: 'user', content: text },
-        ], maxTokens, signal, db),
+        ], maxTokens, signal, db, (out) => looksLikeSpanish(out, text)),
         // Answering is not the same as translating: some models reply with a
         // safety verdict or with their own reasoning.
         (raw) => (looksLikeSpanish(raw, text) ? raw : null),
@@ -324,7 +313,7 @@ ${JSON.stringify(numbered, null, 2)}`
         (model, signal) => callModel(apiKey, model, [
             { role: 'system', content: TRANSLATE_SYSTEM_PROMPT },
             { role: 'user', content: prompt },
-        ], undefined, signal, db),
+        ], Math.min(16000, Math.ceil(prompt.length / 2)), signal, db),
         (raw) => {
             if (!raw) return null
             let parsed: any

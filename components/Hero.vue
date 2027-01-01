@@ -1391,7 +1391,7 @@ export default {
         if (!import.meta.client) return;
         const item = this.heroItem || this.item;
 
-        // Homepage: use spanish_desc from DB (pre-translated via Gemini in scripts)
+        // Homepage: use spanish_desc from DB (pre-translated by the scripts)
         if (this.isHomepage) {
             if (item.spanish_desc) {
                 this.translatedOverview = item.spanish_desc;

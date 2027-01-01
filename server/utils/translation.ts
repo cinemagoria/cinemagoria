@@ -43,19 +43,6 @@ export async function ensureModelTable(db: Client) {
     )`)
 }
 
-/** Usable models, fastest first — latency is the only axis that matters once
- *  the probe has already established that the output is Spanish. */
-export async function getUsableModels(db: Client): Promise<string[]> {
-    try {
-        const res = await db.execute(
-            `SELECT id FROM translation_models WHERE usable = 1 ORDER BY latency_ms ASC`,
-        )
-        return res.rows.map((r) => String(r.id))
-    } catch {
-        return []
-    }
-}
-
 /**
  * Guards the cache against models that answer without translating.
  *
@@ -105,15 +92,20 @@ export function hashText(text: string): string {
 let catalogueCache: { ids: string[]; at: number } = { ids: [], at: 0 }
 const CATALOGUE_TTL_MS = 30 * 60 * 1000
 
+// Models under 10B write poor Spanish and are also the fastest, so ranking by
+// latency would put them first. Guard and tool models answer without translating,
+// and the `~` ids are aliases of models already in the list.
+const UNFIT = /^~|(?:^|[-/])\d(?:\.\d+)?b(?![a-z0-9])|safety|guard|toolcall/i
+
 export async function fetchFreeCatalogue(): Promise<string[]> {
     if (catalogueCache.ids.length && Date.now() - catalogueCache.at < CATALOGUE_TTL_MS) {
         return catalogueCache.ids
     }
     try {
-        const res: any = await $fetch('https://openrouter.ai/api/v1/models', { timeout: 10000 })
-        const ids = (res?.data ?? [])
+        const res = await fetch('https://openrouter.ai/api/v1/models', { signal: AbortSignal.timeout(10000) })
+        const ids = (((await res.json()) as any)?.data ?? [])
             .map((m: any) => String(m?.id ?? ''))
-            .filter((id: string) => id.endsWith(':free'))
+            .filter((id: string) => id.endsWith(':free') && !UNFIT.test(id))
         if (ids.length) catalogueCache = { ids, at: Date.now() }
         return ids
     } catch (e: any) {
@@ -122,6 +114,62 @@ export async function fetchFreeCatalogue(): Promise<string[]> {
     }
 }
 
+/**
+ * One request to one free model. Returns its text, or throws with `status` and
+ * `accountQuota`.
+ *
+ * The two kinds of 429 need opposite reactions. An upstream one names the
+ * provider that is busy, and another model will answer right now. The account's
+ * own ceiling (50 a day, 20 a minute, shared by every key) names no provider,
+ * and every other model will refuse the same way.
+ */
+export async function callFreeModel(
+    apiKey: string,
+    model: string,
+    messages: any[],
+    maxTokens: number,
+    signal?: AbortSignal,
+): Promise<string> {
+    if (!model.endsWith(':free')) throw new Error(`${model} is not a free model`)
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': 'https://es.cinemagoria.com',
+            'X-Title': 'Cinemagoria ES',
+        },
+        body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            // Most free models reason first, and that counts against the cap: a
+            // tight one comes back as an empty answer from a model that works.
+            max_tokens: maxTokens + 2000,
+            reasoning: { effort: 'low' },
+            messages,
+        }),
+        signal,
+    })
+    const body: any = await res.json().catch(() => null)
+    if (!res.ok || body?.error) {
+        const status = Number(body?.error?.code) || res.status
+        throw Object.assign(new Error(`HTTP ${status}: ${body?.error?.message ?? 'no detail'}`), {
+            status,
+            accountQuota: status === 429 && !body?.error?.metadata?.provider_name,
+        })
+    }
+    return String(body?.choices?.[0]?.message?.content ?? '').trim()
+}
+
+/** What is left of today's free allowance. Asking does not spend any of it. */
+export async function freeRequestsLeft(apiKey: string): Promise<number> {
+    const res = await fetch('https://openrouter.ai/api/v1/key', {
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(10000),
+    })
+    const left = ((await res.json()) as any)?.data?.free_model_daily_requests?.remaining
+    return typeof left === 'number' ? left : Infinity
+}
 
 /**
  * Is this text already Spanish?
@@ -159,15 +207,21 @@ export function isSpanish(text: string): boolean {
 let modelCache: { ids: string[]; at: number } = { ids: [], at: 0 }
 const MODEL_TTL_MS = 10 * 60 * 1000
 
+// A model that failed goes to the back of the line and is tried again after
+// this long. Dropping it outright is what left the pool with one model or none.
+const RETRY_FAILED_AFTER_MS = 60 * 60 * 1000
+
 export async function rankedModels(db: Client): Promise<string[]> {
     if (modelCache.ids.length && Date.now() - modelCache.at < MODEL_TTL_MS) {
         return modelCache.ids
     }
     try {
-        const res = await db.execute(
-            `SELECT id FROM translation_models WHERE usable = 1 ORDER BY latency_ms ASC`,
-        )
-        const ids = res.rows.map((r) => String(r.id))
+        const res = await db.execute({
+            sql: `SELECT id FROM translation_models WHERE usable = 1 OR checked_at < ?
+                  ORDER BY usable DESC, latency_ms ASC`,
+            args: [new Date(Date.now() - RETRY_FAILED_AFTER_MS).toISOString()],
+        })
+        const ids = res.rows.map((r) => String(r.id)).filter((id) => !UNFIT.test(id))
         if (ids.length) {
             modelCache = { ids, at: Date.now() }
             return ids
